@@ -32,13 +32,19 @@ body{font-family:Inter,system-ui,sans-serif;background:#07090f}
 .seg{border:0;background:transparent;color:#fff;cursor:pointer}
 .seg.on{background:#22d3ee;color:#06121a}
 
-/* Barras de desplazamiento */
-@supports (-moz-appearance:none){*{scrollbar-width:thin;scrollbar-color:rgba(34,211,238,.6) transparent}}
-::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-track{background:rgba(255,255,255,.04);border-radius:999px;margin:8px 0}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#22d3ee,#8b5cf6);border-radius:999px;border:2px solid transparent;background-clip:padding-box;min-height:40px}
-::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#67e8f9,#a78bfa);background-clip:padding-box;border:2px solid transparent}
-::-webkit-scrollbar-corner{background:transparent}
+/* Barras de desplazamiento (color sólido) */
+@supports (-moz-appearance:none){*{scrollbar-width:thin;scrollbar-color:#334155 transparent}}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#334155;border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:#22d3ee}
+/* Barra propia con cursor de mano (la nativa no permite cambiar el cursor) */
+.sbx{position:relative;min-height:0;display:flex;flex-direction:column}
+.sbx>.sc{scrollbar-width:none}
+.sbx>.sc::-webkit-scrollbar{display:none}
+.sbar{position:absolute;top:8px;bottom:8px;right:3px;width:12px;cursor:pointer;touch-action:none}
+.sbar i{position:absolute;right:3px;width:6px;border-radius:9px;background:#475569;transition:background .2s,width .2s}
+.sbar:hover i,.sbar.drag i{background:#22d3ee;width:8px}
 
 /* Deslizadores */
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;cursor:pointer;--p:50%;margin-top:2px}
@@ -82,7 +88,7 @@ input[type=range]:disabled{opacity:.35;cursor:not-allowed}
 /* Barra de progreso del guion (tocar o arrastrar para saltar) */
 #rail{position:absolute;z-index:4;right:0;top:12%;bottom:12%;width:26px;touch-action:none;cursor:pointer;--p:0%}
 #rail::before{content:"";position:absolute;right:11px;top:0;bottom:0;width:4px;border-radius:4px;background:rgba(255,255,255,.2);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
-#railFill{position:absolute;right:11px;top:0;width:4px;height:var(--p);border-radius:4px;background:linear-gradient(180deg,#22d3ee,#8b5cf6)}
+#railFill{position:absolute;right:11px;top:0;width:4px;height:var(--p);border-radius:4px;background:#22d3ee}
 #railThumb{position:absolute;right:6px;top:var(--p);width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(34,211,238,.35),0 2px 6px rgba(0,0,0,.6);transition:transform .15s}
 #rail.drag #railThumb{transform:scale(1.35)}
 
@@ -121,16 +127,16 @@ textarea{overscroll-behavior:contain}
 .conv{margin:12px auto 0;max-width:420px;text-align:left}
 .conv-row{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#cbd5e1;margin-bottom:6px}
 .conv-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
-.conv-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#22d3ee,#8b5cf6);transition:width .3s}
+.conv-bar i{display:block;height:100%;width:0;border-radius:999px;background:#22d3ee;transition:width .3s}
 .conv-bar.ind i{width:35%;animation:ind 1.1s ease-in-out infinite alternate}
 @keyframes ind{to{transform:translateX(185%)}}
 .linkb{border:0;background:none;color:#67e8f9;font:600 12px Inter,sans-serif;cursor:pointer;text-decoration:underline;padding:4px 0;margin-right:12px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
 
 /* Biblioteca de guiones, marcas, remoto */
-select option{background:#0f1420;color:#fff}
-.mk{border:0;cursor:pointer;color:#e2e8f0;background:rgba(255,255,255,.1);padding:.35rem .8rem;border-radius:999px;font:600 12px Inter,sans-serif;transition:.2s}
-.mk:hover{background:rgba(34,211,238,.25);color:#67e8f9}
+.mk{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.08);cursor:pointer;color:#e2e8f0;background:rgba(255,255,255,.06);padding:.4rem .75rem;border-radius:10px;font:600 12px Inter,sans-serif;transition:.2s}
+.mk:hover{border-color:#22d3ee;color:#67e8f9}
+.mk svg{width:14px;height:14px}
 .sb{width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;transition:.2s}
 .sb:hover{background:rgba(34,211,238,.25)}
 .drop{outline:2px dashed #22d3ee;outline-offset:-8px}
@@ -145,46 +151,142 @@ select option{background:#0f1420;color:#fff}
 .stp b{min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
 .stp button{width:46px;height:46px;border-radius:14px;border:0;background:rgba(255,255,255,.12);color:#fff;font:700 22px Inter,sans-serif;cursor:pointer;touch-action:manipulation}
 .stp button:active{transform:scale(.92)}
+
+/* Pantalla de inicio */
+button,select,label:has(input[type=checkbox]),input[type=checkbox],input[type=range]{cursor:pointer}
+#editor{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:12px;padding:14px;max-width:1500px;margin:0 auto;position:relative}
+#top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:relative}
+#cols{display:grid;gap:14px;position:relative}
+.card{border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+#script{flex:1;width:100%;min-height:240px;resize:none;background:transparent;border:0;outline:0;color:#f1f5f9;font-size:18px;line-height:1.6;padding:14px 22px 14px 16px}
+#editorBox{flex:1;border-radius:18px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.09);transition:border-color .2s}
+#editorBox:focus-within{border-color:#22d3ee}
+.pill{display:inline-flex;align-items:center;gap:7px;flex:none;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:#fff;border-radius:12px;padding:9px 13px;font:600 13px Inter,sans-serif;transition:.2s}
+.pill:hover{border-color:#22d3ee}
+.pill svg{width:16px;height:16px}
+#preview{flex:1;min-height:150px;position:relative}
+#pvBox{position:absolute;overflow:hidden;border-radius:14px;background:#05070c;border:1px solid rgba(255,255,255,.14);transition:.35s}
+#pvCam,#pvText{position:absolute;transition:.35s}
+#pvCam{background:#164e63;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#67e8f9}
+#pvText{display:flex;flex-direction:column;align-items:center;gap:7%;padding-top:7%;z-index:2}
+#pvText b{height:5px;border-radius:5px;background:#fff;opacity:.8}
+#editor .lay{padding:7px 4px;gap:4px}
+#editor .lay svg{width:46px;height:32px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.segs{display:flex;background:rgba(0,0,0,.4);border-radius:999px;padding:3px}
+.segs .seg{padding:.45rem .85rem}
+#libModal{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.65);display:flex;justify-content:flex-start}
+#lib{width:min(100%,400px);height:100%;display:flex;flex-direction:column;gap:12px;padding:18px;background:#0d111c;border-right:1px solid rgba(255,255,255,.1)}
+#libList{flex:1;overflow-y:auto;min-height:0;padding-right:18px}
+.item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;border:1px solid rgba(255,255,255,.08);margin-bottom:8px;transition:.2s}
+.item:hover{border-color:rgba(34,211,238,.6)}
+.item.on{border-color:#22d3ee;background:rgba(34,211,238,.1)}
+.item .pick{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;text-align:left}
+.item .pick svg{flex:none;width:20px;height:20px;color:#67e8f9}
+.item small{display:block;color:#94a3b8;font-size:12px}
+.item strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+#panelHead{position:sticky;top:-16px;z-index:2;display:flex;align-items:center;justify-content:space-between;margin:-16px -16px 0;padding:12px 16px;background:#121622}
+@media (min-width:960px){
+  #editor{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+  #cols{flex:1;min-height:0;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  #script{min-height:0}
+  .card{overflow-y:auto}
+  #preview{min-height:80px}
+}
+@media (min-width:960px) and (max-height:700px){ #editor{gap:8px;padding:10px} .card{gap:8px;padding:14px} #editor .lay svg{height:24px} }
+#dlg{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+#dlgBox{width:min(100%,380px);border-radius:24px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;overflow-wrap:anywhere}
+#dlgIcon{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:rgba(34,211,238,.15);color:#67e8f9}
+#dlg.danger #dlgIcon{background:rgba(239,68,68,.16);color:#f87171}
+#dlgInput{width:100%;border-radius:12px;padding:12px 14px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.14);color:#fff;outline:0}
+#dlgInput:focus{border-color:#22d3ee}
+#dlgYes{background:#22d3ee;color:#06121a}
+#dlg.danger #dlgYes{background:#ef4444;color:#fff}
+#edit{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.72)}
+#edBox{width:min(100%,720px);height:min(100%,620px);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.field{width:100%;border-radius:12px;padding:11px 14px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.14);color:#fff;outline:0}
+.field:focus{border-color:#22d3ee}
+#edText{flex:1;min-height:80px;resize:none;line-height:1.6}
+#libN{background:#06121a;color:#67e8f9;border-radius:999px;padding:3px 8px;font-size:11px}
 </style>
 </head>
 <body class="text-slate-100 min-h-screen">
 
-<!-- EDITOR -->
-<section id="editor" class="min-h-screen flex items-center justify-center p-4">
+<!-- INICIO -->
+<section id="editor">
   <div class="blob bg-cyan-500 w-80 h-80 top-0 left-0"></div>
   <div class="blob bg-violet-600 w-96 h-96 bottom-0 right-0"></div>
-  <div class="card glass rounded-3xl w-full max-w-2xl p-5 sm:p-8 relative">
-    <div class="flex items-center gap-3 mb-5">
-      <div class="p-3 rounded-2xl bg-cyan-400 text-slate-900"><i data-lucide="clapperboard"></i></div>
-      <div><h1 class="text-2xl font-extrabold">Teleprompter Studio</h1><p class="text-slate-400 text-sm">Escribe tu guion, elige el formato y graba</p></div>
+  <header id="top">
+    <div class="flex items-center gap-3">
+      <div class="p-2.5 rounded-2xl bg-cyan-400 text-slate-900"><i data-lucide="clapperboard"></i></div>
+      <div><h1 class="text-xl font-extrabold leading-tight">Teleprompter Studio</h1><p class="text-slate-400 text-xs">Escribe, encuadra y graba</p></div>
     </div>
-    <div class="flex gap-2 items-center mb-3">
-      <select id="scriptSel" class="min-w-0 flex-1 rounded-xl bg-black/40 border border-white/10 px-3 py-2.5 text-sm outline-none focus:border-cyan-400" title="Tus guiones guardados"></select>
-      <button id="sNew" class="sb" title="Guion nuevo"><i data-lucide="plus" class="w-5 h-5"></i></button>
-      <button id="sImport" class="sb" title="Importar .txt o .docx"><i data-lucide="file-up" class="w-5 h-5"></i></button>
-      <button id="sDel" class="sb" title="Eliminar este guion"><i data-lucide="trash-2" class="w-5 h-5"></i></button>
-      <input id="fileIn" type="file" accept=".txt,.md,.docx,text/plain" multiple class="hidden">
-    </div>
-    <input id="scriptName" maxlength="60" class="w-full rounded-xl bg-black/40 border border-white/10 px-3 py-2 text-sm font-semibold outline-none focus:border-cyan-400 mb-2" placeholder="Nombre del guion" aria-label="Nombre del guion">
-    <textarea id="script" class="resize-none w-full h-60 rounded-2xl bg-black/40 border border-white/10 p-4 text-lg outline-none focus:border-cyan-400 transition" placeholder="Pega aquí tu guion o arrastra un archivo .txt o .docx..."></textarea>
-    <div class="flex justify-between text-xs text-slate-400 mt-2"><span id="count"></span><button id="clear" class="flex items-center gap-1 hover:text-white"><i data-lucide="eraser" class="w-4 h-4"></i>Limpiar</button></div>
-    <div class="flex flex-wrap gap-2 items-center mt-3 text-xs">
-      <span class="text-slate-400">Insertar marca:</span>
-      <button class="mk" data-mk="[pausa 2]" title="El texto se detiene 2 segundos">Pausa</button>
-      <button class="mk" data-mk="[grande]" title="Letra más grande desde aquí">Grande</button>
-      <button class="mk" data-mk="[pequeño]" title="Letra más pequeña desde aquí">Pequeño</button>
-      <button class="mk" data-mk="[normal]" title="Vuelve al tamaño normal">Normal</button>
-    </div>
-    <p class="text-sm font-semibold mt-4 mb-2">Ubicación de la cámara</p>
-    <div class="grid3 layouts"></div>
-    <div class="flex flex-wrap gap-3 justify-between items-center mt-5">
-      <div class="flex bg-black/40 rounded-full p-1">
-        <button class="seg ratio on" data-r="16:9"><i data-lucide="monitor" class="w-4 h-4"></i>16:9</button>
-        <button class="seg ratio" data-r="9:16"><i data-lucide="smartphone" class="w-4 h-4"></i>9:16</button>
+    <div class="flex items-center gap-3 flex-wrap"><div class="segs langs" role="group" aria-label="Idioma / Language"></div><button id="libOpen" class="btn bg-cyan-400 text-slate-900"><i data-lucide="library" class="w-4 h-4"></i>Mis guiones <span id="libN"></span></button></div>
+  </header>
+  <div id="cols">
+    <div id="scriptCard" class="card glass">
+      <div id="editorBox" class="sbx"><textarea id="script" class="sc" placeholder="Pega aquí tu guion o arrastra un archivo .txt, .md o .docx"></textarea></div>
+      <div class="row">
+        <div class="flex flex-wrap gap-2">
+          <button class="mk" data-mk="[pausa 2]" title="El texto se detiene 2 segundos"><i data-lucide="timer"></i>Pausa</button>
+          <button class="mk" data-mk="[grande]" title="Letra más grande desde aquí"><i data-lucide="a-arrow-up"></i>Grande</button>
+          <button class="mk" data-mk="[pequeño]" title="Letra más pequeña desde aquí"><i data-lucide="a-arrow-down"></i>Pequeño</button>
+          <button class="mk" data-mk="[normal]" title="Vuelve al tamaño normal"><i data-lucide="type"></i>Normal</button>
+        </div>
+        <div class="flex items-center gap-3 text-xs text-slate-400"><span id="count"></span><button id="clear" class="mk"><i data-lucide="eraser"></i>Limpiar</button></div>
       </div>
-      <button id="open" class="btn bg-cyan-400 text-slate-900 px-6 py-3"><i data-lucide="video"></i>Abrir estudio</button>
     </div>
-    <p class="text-center text-xs text-slate-500 mt-6">Hecho por <a class="text-cyan-300 hover:underline" href="https://github.com/AnalizaJech" target="_blank" rel="noopener">Analiza Jech</a> · <a class="text-cyan-300 hover:underline" href="https://github.com/AnalizaJech/teleprompter" target="_blank" rel="noopener">Código en GitHub</a></p>
+    <div class="card glass">
+      <h2 class="font-bold flex items-center gap-2"><i data-lucide="camera" class="w-5 h-5 text-cyan-300"></i>Cámara y grabación</h2>
+      <div id="preview"><div id="pvBox"><div id="pvCam"><i data-lucide="user-round"></i></div><div id="pvText"><b style="width:70%"></b><b style="width:55%"></b><b style="width:64%"></b></div></div></div>
+      <div class="grid3 layouts"></div>
+      <div class="row"><span class="text-sm text-slate-300">Formato</span>
+        <div class="segs"><button class="seg ratio on" data-r="16:9"><i data-lucide="monitor" class="w-4 h-4"></i>16:9</button><button class="seg ratio" data-r="9:16"><i data-lucide="smartphone" class="w-4 h-4"></i>9:16</button></div>
+      </div>
+      <div class="row"><span class="text-sm text-slate-300 flex items-center gap-2"><i data-lucide="timer" class="w-4 h-4 text-cyan-300"></i><span>Cuenta regresiva</span></span>
+        <div class="flex items-center gap-2"><div class="segs timers"></div><button class="pill snd" title="Sonido de la cuenta regresiva"></button></div>
+      </div>
+      <button id="open" class="btn bg-cyan-400 text-slate-900 py-3.5 w-full"><i data-lucide="video"></i>Abrir estudio</button>
+    </div>
+  </div>
+  <div id="libModal" class="hidden">
+    <aside id="lib">
+      <div class="flex items-center justify-between"><h2 class="font-bold text-lg">Mis guiones</h2><button id="libClose" class="pill" title="Cerrar"><i data-lucide="x"></i></button></div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="sNew" class="btn bg-cyan-400 text-slate-900"><i data-lucide="file-plus" class="w-4 h-4"></i>Nuevo</button>
+        <button id="sImport" class="btn bg-white/10"><i data-lucide="file-up" class="w-4 h-4"></i>Importar</button>
+      </div>
+      <div class="sbx flex-1"><div id="libList" class="sc"></div></div>
+      <p class="text-xs text-slate-500">Se guardan en este navegador. Admite .txt, .md y .docx</p>
+      <input id="fileIn" type="file" accept=".txt,.md,.docx,text/plain" multiple class="hidden">
+    </aside>
+  </div>
+  <div id="edit" class="hidden" role="dialog" aria-modal="true" aria-labelledby="edHead">
+    <form id="edBox" class="glass">
+      <div class="flex items-center justify-between gap-3"><h2 id="edHead" class="font-bold text-lg"></h2><button type="button" id="edClose" class="pill" title="Cerrar"><i data-lucide="x"></i></button></div>
+      <label class="text-xs text-slate-400" for="edName">Título</label>
+      <input id="edName" class="field" maxlength="60" autocomplete="off" placeholder="Nombre del guion">
+      <label class="text-xs text-slate-400" for="edText">Contenido del guion</label>
+      <textarea id="edText" class="field" placeholder="Pega aquí tu guion o arrastra un archivo .txt, .md o .docx"></textarea>
+      <div class="flex flex-wrap gap-2"><button class="mk" data-mk="[pausa 2]" title="El texto se detiene 2 segundos"><i data-lucide="timer"></i>Pausa</button>
+          <button class="mk" data-mk="[grande]" title="Letra más grande desde aquí"><i data-lucide="a-arrow-up"></i>Grande</button>
+          <button class="mk" data-mk="[pequeño]" title="Letra más pequeña desde aquí"><i data-lucide="a-arrow-down"></i>Pequeño</button>
+          <button class="mk" data-mk="[normal]" title="Vuelve al tamaño normal"><i data-lucide="type"></i>Normal</button></div>
+      <div class="flex justify-end gap-3"><button type="button" id="edCancel" class="btn bg-white/10 py-3"><i data-lucide="x" class="w-4 h-4"></i><span>Cancelar</span></button><button type="submit" class="btn bg-cyan-400 text-slate-900 py-3"><i data-lucide="check" class="w-4 h-4"></i><span>Guardar</span></button></div>
+    </form>
+  </div>
+  <div id="dlg" class="hidden" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <form id="dlgBox" class="glass">
+      <div id="dlgIcon"></div>
+      <h2 id="dlgTitle" class="font-bold text-lg"></h2>
+      <p id="dlgMsg" class="text-sm text-slate-300"></p>
+      <input id="dlgInput" maxlength="60" autocomplete="off" aria-label="Nombre del guion" placeholder="Nombre del guion">
+      <div class="grid grid-cols-2 gap-3 w-full">
+        <button type="button" id="dlgAlt" class="btn bg-white/10 py-3 col-span-2 hidden" style="grid-column:1/-1"></button>
+        <button type="button" id="dlgNo" class="btn bg-white/10 py-3"><i data-lucide="x" class="w-4 h-4"></i>Cancelar</button>
+        <button type="submit" id="dlgYes" class="btn py-3"></button>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -223,8 +325,10 @@ select option{background:#0f1420;color:#fff}
   </div>
 
   <div id="panel" class="hidden glass rounded-3xl p-4 space-y-3 text-sm">
+    <div id="panelHead"><p class="font-bold">Ajustes</p><button id="panelClose" class="pill" title="Cerrar ajustes"><i data-lucide="x"></i></button></div>
     <p class="font-semibold">Ubicación de la cámara</p>
     <div class="grid3 layouts"></div>
+    <div class="row"><span class="flex items-center gap-2"><i data-lucide="timer" class="w-4 h-4 text-cyan-300"></i><span>Cuenta regresiva</span></span><div class="flex items-center gap-2"><div class="segs timers"></div><button class="pill snd" title="Sonido de la cuenta regresiva"></button></div></div>
     <label class="block" id="camRow">Tamaño de la cámara: <b id="vCam"></b><input id="camsz" type="range" min="40" max="150" step="5" value="100"></label>
     <label class="block">Tamaño de letra: <b id="vSize"></b><input id="size" type="range" min="6" max="22" value="13"></label>
     <label class="block">Velocidad (sin voz): <b id="vSpeed"></b><input id="speed" type="range" min="10" max="200" value="45"></label>
@@ -293,7 +397,7 @@ select option{background:#0f1420;color:#fff}
 </section>
 <!-- CONTROL REMOTO (pantalla del celular que controla) -->
 <section id="remote" class="hidden min-h-screen px-4 py-5 mx-auto max-w-md flex flex-col gap-3 select-none">
-  <div class="flex items-center justify-between"><h1 class="font-extrabold text-xl">Control remoto</h1><span id="rcStatus" class="chip warn">Conectando</span></div>
+  <div class="flex items-center justify-between"><h1 class="font-extrabold text-xl">Control remoto</h1><div class="flex items-center gap-2"><div class="segs langs" role="group" aria-label="Idioma / Language"></div><span id="rcStatus" class="chip warn">Conectando</span></div></div>
   <div class="glass rounded-3xl p-4 text-center">
     <p class="text-xs text-slate-400 mb-1">Leyendo</p>
     <p id="rcCtx" class="text-lg font-semibold leading-snug" style="min-height:3.6rem">...</p>
@@ -320,13 +424,30 @@ select option{background:#0f1420;color:#fff}
 if(!window.gsap) window.gsap={from(){},fromTo(){}};
 if(!window.lucide) window.lucide={createIcons(){}};
 const $ = id => document.getElementById(id);
+const store = { get(k){ try { return localStorage.getItem(k) } catch { return null } }, set(k,v){ try { localStorage.setItem(k,v) } catch {} } };
+
+/* Idiomas: español es el texto base, EN contiene la traducción */
+const EN={"Editar":"Edit","Editar guion":"Edit script","Título":"Title","Contenido del guion":"Script content","¿Descartar cambios?":"Discard changes?","Los cambios que no guardaste se perderán.":"Unsaved changes will be lost.","Descartar":"Discard","Guardar":"Save","Sin temporizador":"No timer","Abre el estudio en el equipo principal para empezar.": "Open the studio on the main device to start.", "Abrir estudio": "Open studio", "Adelante": "Forward", "Ajustes": "Settings", "Atrás": "Back", "Cambiar cámara": "Switch camera", "Cancelar": "Cancel", "Cerrar": "Close", "Compartir": "Share", "Conectando": "Connecting", "Control remoto desde otro celular": "Remote control from another phone", "Control remoto": "Remote control", "Copiar enlace": "Copy link", "Cuenta regresiva": "Countdown", "Cámara y grabación": "Camera and recording", "Código en GitHub": "Code on GitHub", "Desactivar": "Turn off", "Descargar MP4": "Download MP4", "Escanea el código con otro celular para controlar el teleprompter a distancia.": "Scan the code with another phone to control the teleprompter remotely.", "Escribe, encuadra y graba": "Write, frame and record", "Formato": "Format", "Girar imagen": "Rotate image", "Grabar": "Record", "Grande": "Large", "Guion en uso": "Current script", "Hecho por": "Made by", "Importar": "Import", "Iniciar": "Start", "Leyendo": "Reading", "Limpiar": "Clear", "Listo": "Done", "Mis guiones": "My scripts", "Normal": "Normal", "Nuevo": "New", "Omitir conversión": "Skip conversion", "Oscurecer detrás del texto": "Darken behind text", "Pausa": "Pause", "Pequeño": "Small", "Reiniciar texto": "Restart text", "Reintentar conversión": "Retry conversion", "Reintentar": "Retry", "Se guardan en este navegador. Admite .txt, .md y .docx": "Saved in this browser. Supports .txt, .md and .docx", "Seguir mi voz": "Follow my voice", "Tamaño de cámara": "Camera size", "Tamaño de la cámara:": "Camera size:", "Tamaño de letra:": "Font size:", "Tamaño de letra": "Font size", "Texto en espejo (cristal)": "Mirrored text (glass)", "Tu grabación está lista": "Your recording is ready", "Ubicación de la cámara": "Camera position", "Velocidad (sin voz):": "Speed (no voice):", "Velocidad (sin voz)": "Speed (no voice)", "Vista de cámara en espejo": "Mirrored camera view", "Nombre del guion": "Script name", "Posición del guion": "Script position", "Posición del video": "Video position", "Pega aquí tu guion o arrastra un archivo .txt, .md o .docx": "Paste your script here or drop a .txt, .md or .docx file", "Cerrar ajustes": "Close settings", "El texto se detiene 2 segundos": "The text stops for 2 seconds", "Letra más grande desde aquí": "Larger text from here", "Letra más pequeña desde aquí": "Smaller text from here", "Pantalla completa": "Full screen", "Progreso del guion, toca o arrastra para saltar": "Script progress, tap or drag to jump", "Reproducir o pausar": "Play or pause", "Reproducir": "Play", "Silenciar": "Mute", "Sonido de la cuenta regresiva": "Countdown sound", "Velocidad": "Speed", "Volver": "Back", "Vuelve al tamaño normal": "Back to normal size", "Fondo completo": "Full background", "En esquina": "Corner", "Arriba": "Top", "Izquierda": "Left", "Derecha": "Right", "Solo texto": "Text only", "Sin": "Off", "Guion {n}": "Script {n}", "Mi guion": "My script", "Sin título": "Untitled", "{n} palabras": "{n} words", "{n} palabras, aprox. {m} min": "{n} words, about {m} min", "Renombrar": "Rename", "Eliminar": "Delete", "Exportar": "Export", "¿Eliminar guion?": "Delete script?", "\"{n}\" se borrará de este navegador. No se puede deshacer.": "\"{n}\" will be removed from this browser. This cannot be undone.", "Renombrar guion": "Rename script", "Guardar": "Save", "Nuevo guion": "New script", "Ponle un nombre para encontrarlo luego.": "Give it a name so you can find it later.", "Crear": "Create", "Exportar guion": "Export script", "Elige el formato para \"{n}\".": "Choose a format for \"{n}\".", "Word (.docx)": "Word (.docx)", "Texto (.txt)": "Text (.txt)", "Guion exportado": "Script exported", "Este guion está vacío": "This script is empty", "no es un .docx válido": "not a valid .docx", "este navegador no abre .docx, usa .txt": "this browser cannot open .docx, use .txt", "compresión no compatible": "unsupported compression", "no encontré el texto del documento": "no text found in the document", "pesa más de 3 MB": "larger than 3 MB", "usa un archivo .txt, .md o .docx": "use a .txt, .md or .docx file", "está vacío": "it is empty", "No pude importar \"{n}\": {e}": "Could not import \"{n}\": {e}", "{n} guiones importados": "{n} scripts imported", "Guion importado": "Script imported", "Pausa {s} s": "Pause {s} s", "Detén la grabación para cambiar el formato": "Stop recording to change the format", "El navegador bloquea la cámara porque el archivo se abrió de forma local. Súbelo a GitHub Pages y ábrelo con el enlace https en Chrome o Safari.": "The browser blocks the camera because the file was opened locally. Upload it to GitHub Pages and open the https link in Chrome or Safari.", "Permiso denegado. Toca el candado junto a la dirección y permite cámara y micrófono.": "Permission denied. Tap the lock next to the address and allow camera and microphone.", "No se encontró una cámara o un micrófono.": "No camera or microphone found.", "La cámara está en uso por otra aplicación. Ciérrala y reintenta.": "The camera is in use by another app. Close it and retry.", "No se pudo abrir la cámara ({e}).": "Could not open the camera ({e}).", "Sigo el ritmo de tu voz": "Following the pace of your voice", "Tu navegador no permite seguir la voz. Se usará desplazamiento automático.": "Your browser cannot follow your voice. Auto scroll will be used.", "El reconocimiento de voz no responde en este equipo. Avanzo al ritmo de tu voz.": "Speech recognition is not responding. Advancing at your voice pace.", "La voz no está disponible. Se usará desplazamiento automático.": "Voice is unavailable. Auto scroll will be used.", "Te escucho, empieza a leer": "Listening, start reading", "Terminaste el guion": "You finished the script", "sin red": "no network", "cancelado": "cancelled", "El conversor falló": "The converter failed", "El video es muy pesado para convertirlo aquí": "The video is too large to convert here", "archivo vacío": "empty file", "ffmpeg terminó con error {c}": "ffmpeg ended with error {c}", "omitido": "skipped", "Preparando el conversor a MP4 (solo la primera vez, {n} de 32 MB)": "Preparing the MP4 converter (first time only, {n} of 32 MB)", "Optimizando el MP4": "Optimizing MP4", "Convirtiendo a MP4": "Converting to MP4", "MP4 listo (H.264 + AAC), compatible con Windows, macOS, Android e iPhone": "MP4 ready (H.264 + AAC), works on Windows, macOS, Android and iPhone", "No se pudo convertir en este equipo ({e}). Puedes descargar el WebM o reintentar.": "Could not convert on this device ({e}). Download the WebM or retry.", "Descargar WebM": "Download WebM", "Convirtiendo a MP4...": "Converting to MP4...", "Convirtiendo": "Converting", "Mi grabación": "My recording", "La cámara todavía no está lista": "The camera is not ready yet", "Este navegador no permite grabar video": "This browser cannot record video", "Escribe tu guion primero": "Write your script first", "Detén la grabación antes de volver": "Stop recording before going back", "Salir de pantalla completa": "Exit full screen", "Este navegador no permite pantalla completa": "This browser does not allow full screen", "Detén la grabación primero": "Stop recording first", "no se pudo cargar": "could not load", "Celular conectado": "Phone connected", "{n} celulares conectados": "{n} phones connected", "Esperando que escanees el código...": "Waiting for you to scan the code...", "No se pudo dibujar el QR. Copia el enlace.": "Could not draw the QR. Copy the link.", "Control remoto conectado": "Remote control connected", "No se pudo conectar ({e}). Revisa tu internet.": "Could not connect ({e}). Check your internet.", "Preparando la conexión...": "Preparing the connection...", "No se pudo cargar el servicio de conexión. Revisa tu internet.": "Could not load the connection service. Check your internet.", "Control remoto desactivado": "Remote control turned off", "Enlace copiado": "Link copied", "Copia el enlace a mano": "Copy the link manually", "Reconectando": "Reconnecting", "Conectado": "Connected", "El equipo principal no está": "Main device not found", "Error de conexión": "Connection error", "Grabando {t}": "Recording {t}", "Reproduciendo": "Playing", "En pausa": "Paused", "Pausar": "Pause", "Detener": "Stop", "Sin internet": "No internet", "Teleprompter Studio | Analiza Jech": "Teleprompter Studio | Analiza Jech", "Control remoto | Teleprompter Studio": "Remote control | Teleprompter Studio"};
+const qLang=new URLSearchParams(location.search).get('lang');
+let lang=(qLang||store.get('idioma'))==='en'?'en':'es';
+const tr=(es,v={})=>(lang==='en' ? EN[es]??es : es).replace(/\{(\w)\}/g,(m,k)=>v[k]??m);
+const staticTexts=[], staticAttrs=[];
+{
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  for(let n;(n=w.nextNode());){ const k=n.nodeValue.trim(); if(EN[k] && !n.parentElement.closest('script')) staticTexts.push([n,k,n.nodeValue]); }
+  document.querySelectorAll('[title],[placeholder],[aria-label]').forEach(el=>['title','placeholder','aria-label'].forEach(a=>{ const k=el.getAttribute(a); if(EN[k]) staticAttrs.push([el,a,k]); }));
+}
+function translateStatic(){
+  document.documentElement.lang=lang;
+  staticTexts.forEach(([n,k,raw])=>n.nodeValue=raw.replace(k,tr(k)));
+  staticAttrs.forEach(([el,a,k])=>el.setAttribute(a,tr(k)));
+}
 const canvas = $('canvas'), ctx = canvas.getContext('2d'), prompt_ = $('prompt'), text = $('text');
 const video = document.createElement('video'); video.muted = true; video.playsInline = true;
 const MOBILE = matchMedia('(pointer:coarse)').matches;
 let ratio = '16:9', stream, facing = 'user', playing = false, pos = 0, last = 0, lastDraw = 0, anchor = .3;
 let recorder, chunks = [], recStart = 0, timer, counting = false, countTimer, recog, words = [], wi = 0, wake;
 
-const store = { get(k){ try { return localStorage.getItem(k) } catch { return null } }, set(k,v){ try { localStorage.setItem(k,v) } catch {} } };
 const icons = () => lucide.createIcons();
 const setIcon = (btn, name, cls='') => { btn.innerHTML = `<i data-lucide="${name}" class="${cls}"></i>`; icons(); };
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.remove('hidden'); clearTimeout(t.t); t.t=setTimeout(()=>t.classList.add('hidden'),4500); }
@@ -341,23 +462,124 @@ function parseTok(t){
 }
 
 /* Biblioteca de guiones (se guarda en el navegador) */
-const DEFAULT_SCRIPT='Hola a todos, bienvenidos a mi canal.\n\nHoy les voy a mostrar mi nuevo teleprompter web. Puedes ajustar la velocidad, el tamaño de la letra y el formato de la cámara.\n\n[pausa 2]\n\nCuando presiones grabar, verás una cuenta regresiva de tres segundos.\n\n[grande]¡Gracias por ver este video![normal]';
+const DEFAULT_SCRIPT='Hola a todos, bienvenidos a mi canal.\n\nHoy les voy a mostrar mi nuevo teleprompter web. Puedes ajustar la velocidad, el tamaño de la letra y el formato de la cámara.\n\n[pausa 2]\n\nCuando presiones grabar, verás una cuenta regresiva.\n\n[grande]¡Gracias por ver este video![normal]';
+const DEFAULT_EN="Hello everyone, welcome to my channel.\n\nToday I will show you my new web teleprompter. You can adjust the speed, the font size and the camera format.\n\n[pause 2]\n\nWhen you press record, you will see a countdown.\n\n[big]Thanks for watching this video![normal]";
 const uid=()=>Math.random().toString(36).slice(2,9);
 let lib=[], curId=null;
 const cur=()=>lib.find(x=>x.id===curId);
 function saveLib(){ store.set('guiones',JSON.stringify(lib)); store.set('guionActual',curId); }
-function newScript(name,body=''){ const x={id:uid(),name:name||('Guion '+(lib.length+1)),text:body,t:Date.now()}; lib.push(x); saveLib(); return x; }
+function newScript(name,body=''){ const x={id:uid(),name:name||tr('Guion {n}',{n:lib.length+1}),text:body,t:Date.now()}; lib.push(x); saveLib(); return x; }
 function loadLib(){
   try{ lib=JSON.parse(store.get('guiones')||'[]'); }catch{ lib=[]; }
   if(!Array.isArray(lib)) lib=[];
   lib=lib.filter(x=>x && typeof x.id==='string' && typeof x.text==='string');
-  if(!lib.length) lib=[{id:uid(),name:'Mi guion',text:store.get('guion')??DEFAULT_SCRIPT,t:Date.now()}];
+  if(!lib.length) lib=[{id:uid(),name:tr('Mi guion'),text:store.get('guion')??(lang==='en'?DEFAULT_EN:DEFAULT_SCRIPT),t:Date.now()}];
   curId=store.get('guionActual'); if(!lib.some(x=>x.id===curId)) curId=lib[0].id;
 }
-function renderLib(){
-  const sel=$('scriptSel'); sel.innerHTML='';
-  lib.forEach(x=>{ const o=document.createElement('option'); o.value=x.id; o.textContent=x.name||'Sin título'; sel.append(o); });
-  sel.value=curId; $('scriptName').value=cur().name; $('script').value=cur().text; count();
+function wordsOf(t){ return t.split(TOK).filter((p,i)=>!(i%2 && parseTok(p))).join(' ').trim().split(/\s+/).filter(Boolean).length; }
+function renderList(){
+  $('libN').textContent=lib.length;
+  const box=$('libList'); box.innerHTML='';
+  lib.forEach(x=>{
+    const d=document.createElement('div'); d.className='item'+(x.id===curId?' on':'');
+    d.innerHTML='<button class="pick"><i data-lucide="file-text"></i><span style="min-width:0"><strong></strong><small></small></span></button><button class="pill ren" title="'+tr('Editar')+'"><i data-lucide="pencil"></i></button><button class="pill exp" title="'+tr('Exportar')+'"><i data-lucide="download"></i></button><button class="pill del" title="'+tr('Eliminar')+'"><i data-lucide="trash-2"></i></button>';
+    d.querySelector('strong').textContent=x.name||tr('Sin título');
+    d.querySelector('small').textContent=tr('{n} palabras',{n:wordsOf(x.text)});
+    d.querySelector('.pick').onclick=()=>{ selectScript(x.id); showLib(false); };
+    d.querySelector('.exp').onclick=()=>exportScript(x);
+    d.querySelector('.ren').onclick=()=>openEditor(x);
+    d.querySelector('.del').onclick=()=>delScript(x);
+    box.append(d);
+  });
+  window.lucide.createIcons();
+}
+function renderLib(){ $('script').value=cur().text; count(); renderList(); $('script').dispatchEvent(new Event('sync')); }
+function showLib(v){ $('libModal').classList.toggle('hidden',!v); if(v){ renderList(); gsap.fromTo('#lib',{x:-60,opacity:0},{x:0,opacity:1,duration:.3}); } }
+/* Modal propio (reemplaza las alertas nativas) */
+let dlgDone=null;
+function dialog({title,msg='',icon,ok,okIcon,danger=false,value=null,alt=null}){
+  $('dlgAlt').classList.toggle('hidden',!alt); $('dlgAlt').innerHTML=alt?`<i data-lucide="file-text" class="w-4 h-4"></i>${alt}`:'';
+  $('dlgNo').innerHTML=`<i data-lucide="x" class="w-4 h-4"></i>${tr('Cancelar')}`;
+  closeDialog(null);
+  const asks=value!==null;
+  $('dlg').classList.toggle('danger',danger); $('dlg').classList.remove('hidden');
+  $('dlgIcon').innerHTML=`<i data-lucide="${icon}"></i>`;
+  $('dlgTitle').textContent=title; $('dlgMsg').textContent=msg; $('dlgMsg').classList.toggle('hidden',!msg);
+  $('dlgYes').innerHTML=`<i data-lucide="${okIcon}" class="w-4 h-4"></i>${ok}`;
+  $('dlgInput').classList.toggle('hidden',!asks); $('dlgInput').value=asks?value:'';
+  window.lucide.createIcons();
+  gsap.fromTo('#dlgBox',{scale:.85,opacity:0},{scale:1,opacity:1,duration:.3,ease:'back.out(1.7)'});
+  if(asks){ $('dlgInput').focus(); $('dlgInput').select(); } else $('dlgNo').focus();
+  return new Promise(res=>dlgDone=res);
+}
+function closeDialog(result){ $('dlg').classList.add('hidden'); const f=dlgDone; dlgDone=null; f?.(result); }
+$('dlgBox').onsubmit=e=>{ e.preventDefault(); closeDialog($('dlgInput').classList.contains('hidden') ? true : $('dlgInput').value.trim()); };
+$('dlgNo').onclick=()=>closeDialog(null);
+$('dlgAlt').onclick=()=>closeDialog('alt');
+$('dlg').onclick=e=>{ if(e.target===$('dlg')) closeDialog(null); };
+addEventListener('keydown',e=>{ if(e.key==='Escape' && dlgDone){ e.stopImmediatePropagation(); closeDialog(null); } },true);
+async function delScript(c){
+  if(!await dialog({title:tr('¿Eliminar guion?'),msg:tr('"{n}" se borrará de este navegador. No se puede deshacer.',{n:c.name||tr('Sin título')}),icon:'trash-2',ok:tr('Eliminar'),okIcon:'trash-2',danger:true})) return;
+  lib=lib.filter(x=>x!==c); if(!lib.length) newScript(tr('Mi guion'),'');
+  selectScript(lib.some(x=>x.id===curId)?curId:lib[0].id);
+}
+/* Editor de guiones: título y contenido */
+let editing=null, edStart='';
+const edState=()=>$('edName').value+'\u0000'+$('edText').value;
+function openEditor(x){
+  editing=x;
+  $('edHead').textContent=tr(x?'Editar guion':'Nuevo guion');
+  $('edName').value=x?x.name:tr('Guion {n}',{n:lib.length+1}); $('edText').value=x?x.text:'';
+  edStart=edState(); $('edit').classList.remove('hidden');
+  gsap.fromTo('#edBox',{y:30,opacity:0},{y:0,opacity:1,duration:.3});
+  const f=$(x?'edText':'edName'); f.focus(); if(!x) f.select();
+}
+function closeEditor(){ $('edit').classList.add('hidden'); editing=null; }
+async function cancelEditor(){
+  if(edState()!==edStart && !await dialog({title:tr('¿Descartar cambios?'),msg:tr('Los cambios que no guardaste se perderán.'),icon:'undo-2',ok:tr('Descartar'),okIcon:'trash-2',danger:true})) return;
+  closeEditor();
+}
+$('edBox').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('edName').value.trim(), body=$('edText').value;
+  if(editing){ editing.name=name||editing.name; editing.text=body; editing.t=Date.now(); saveLib(); }
+  else selectScript(newScript(name,body).id);
+  closeEditor(); renderLib();
+};
+$('edClose').onclick=$('edCancel').onclick=cancelEditor;
+addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('edit').classList.contains('hidden')){ e.stopImmediatePropagation(); cancelEditor(); } },true);
+/* Exportar a .txt o .docx (el .docx se arma sin librerías externas) */
+function crc32(d){ let c=~0; for(const b of d){ c^=b; for(let i=0;i<8;i++) c=(c>>>1)^(0xEDB88320&-(c&1)); } return ~c>>>0; }
+function zip(files){
+  const enc=new TextEncoder(), parts=[], dir=[]; let off=0, size=0;
+  const head=(len,vals)=>{ const b=new Uint8Array(len), v=new DataView(b.buffer); vals.forEach(([o,n,x])=>n===2?v.setUint16(o,x,true):v.setUint32(o,x,true)); return b; };
+  for(const [name,body] of files){
+    const n=enc.encode(name), d=enc.encode(body), c=crc32(d);
+    const l=head(30,[[0,4,0x04034b50],[4,2,20],[12,2,33],[14,4,c],[18,4,d.length],[22,4,d.length],[26,2,n.length]]);
+    const h=head(46,[[0,4,0x02014b50],[4,2,20],[6,2,20],[14,2,33],[16,4,c],[20,4,d.length],[24,4,d.length],[28,2,n.length],[42,4,off]]);
+    parts.push(l,n,d); dir.push(h,n); off+=30+n.length+d.length; size+=46+n.length;
+  }
+  const end=head(22,[[0,4,0x06054b50],[8,2,files.length],[10,2,files.length],[12,4,size],[16,4,off]]);
+  return new Blob([...parts,...dir,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function makeDocx(body){
+  const esc=t=>t.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const pars=body.split(/\n{2,}/).map(p=>'<w:p><w:r>'+p.split('\n').map(l=>`<w:t xml:space="preserve">${esc(l)}</w:t>`).join('<w:br/>')+'</w:r></w:p>').join('');
+  const x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  return zip([
+    ['[Content_Types].xml',x+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+    ['_rels/.rels',x+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/document.xml',x+`<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${pars}</w:body></w:document>`]
+  ]);
+}
+async function exportScript(x){
+  if(!x.text.trim()) return toast(tr('Este guion está vacío'));
+  const r=await dialog({title:tr('Exportar guion'),msg:tr('Elige el formato para "{n}".',{n:x.name||tr('Sin título')}),icon:'download',ok:tr('Word (.docx)'),okIcon:'file-type',alt:tr('Texto (.txt)')});
+  if(!r) return;
+  const txt=r==='alt', blob=txt ? new Blob([x.text],{type:'text/plain;charset=utf-8'}) : makeDocx(x.text);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download=(x.name.replace(/[\\/:*?"<>|]+/g,' ').trim()||'guion')+(txt?'.txt':'.docx');
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast(tr('Guion exportado'));
 }
 function selectScript(id){ curId=id; saveLib(); renderLib(); }
 function count(){
@@ -368,22 +590,18 @@ function count(){
     n+=p.trim().split(/\s+/).filter(Boolean).length;
   });
   const min=Math.max(1,Math.ceil((n/140*60+pause)/60));
-  $('count').textContent=`${n} palabras, aprox. ${min} min`;
+  $('count').textContent=tr('{n} palabras, aprox. {m} min',{n,m:min});
   const c=cur(); if(c && c.text!==$('script').value){ c.text=$('script').value; c.t=Date.now(); saveLib(); }
 }
 $('script').oninput=count;
-$('clear').onclick=()=>{ $('script').value=''; count(); };
-$('scriptSel').onchange=e=>selectScript(e.target.value);
-$('scriptName').oninput=e=>{ const c=cur(); c.name=e.target.value; const o=$('scriptSel').selectedOptions[0]; if(o) o.textContent=c.name||'Sin título'; saveLib(); };
-$('sNew').onclick=()=>{ const x=newScript('',''); selectScript(x.id); $('scriptName').focus(); $('scriptName').select(); };
-$('sDel').onclick=()=>{
-  const c=cur(); if(!confirm(`¿Eliminar "${c.name||'este guion'}"? No se puede deshacer.`)) return;
-  lib=lib.filter(x=>x!==c); if(!lib.length) newScript('Mi guion','');
-  selectScript(lib[0].id);
-};
-document.querySelectorAll('.mk').forEach(b=>b.onclick=()=>{
-  const ta=$('script'), t=b.dataset.mk, a=ta.selectionStart??ta.value.length, z=ta.selectionEnd??a;
-  ta.setRangeText(t+' ',a,z,'end'); ta.focus(); count();
+$('clear').onclick=()=>{ $('script').value=''; count(); $('script').dispatchEvent(new Event('sync')); };
+$('libOpen').onclick=()=>showLib(true);
+$('libClose').onclick=()=>showLib(false);
+$('libModal').onclick=e=>{ if(e.target===$('libModal')) showLib(false); };
+$('sNew').onclick=()=>openEditor(null);
+document.querySelectorAll('.mk[data-mk]').forEach(b=>(b.type='button',b).onclick=()=>{
+  const ta=$(b.closest('#edit')?'edText':'script'), t=lang==='en' ? {'[pausa 2]':'[pause 2]','[grande]':'[big]','[pequeño]':'[small]'}[b.dataset.mk]||b.dataset.mk : b.dataset.mk, a=ta.selectionStart??ta.value.length, z=ta.selectionEnd??a;
+  ta.setRangeText(t+' ',a,z,'end'); ta.focus(); if(ta.id==='script') count(); ta.dispatchEvent(new Event('sync'));
 });
 
 /* Importar .txt, .md y .docx (el .docx se abre sin librerías externas) */
@@ -391,7 +609,7 @@ async function readDocx(file){
   const buf=new Uint8Array(await file.arrayBuffer()), dv=new DataView(buf.buffer);
   let e=-1;
   for(let i=buf.length-22;i>=Math.max(0,buf.length-65558);i--) if(dv.getUint32(i,true)===0x06054b50){ e=i; break; }
-  if(e<0) throw new Error('no es un .docx válido');
+  if(e<0) throw new Error(tr('no es un .docx válido'));
   const n=dv.getUint16(e+10,true); let p=dv.getUint32(e+16,true);
   for(let k=0;k<n;k++){
     if(dv.getUint32(p,true)!==0x02014b50) break;
@@ -402,14 +620,14 @@ async function readDocx(file){
       let xml;
       if(method===0) xml=new TextDecoder().decode(data);
       else if(method===8){
-        if(!window.DecompressionStream) throw new Error('este navegador no abre .docx, usa .txt');
+        if(!window.DecompressionStream) throw new Error(tr('este navegador no abre .docx, usa .txt'));
         xml=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
-      } else throw new Error('compresión no compatible');
+      } else throw new Error(tr('compresión no compatible'));
       return docxText(xml);
     }
     p+=46+nl+el+cl;
   }
-  throw new Error('no encontré el texto del documento');
+  throw new Error(tr('no encontré el texto del documento'));
 }
 function docxText(xml){
   const dec=t=>t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
@@ -423,32 +641,48 @@ async function importFiles(list){
   let last=null, ok=0;
   for(const f of list){
     try{
-      if(f.size>3e6) throw new Error('pesa más de 3 MB');
+      if(f.size>3e6) throw new Error(tr('pesa más de 3 MB'));
       const ext=(f.name.split('.').pop()||'').toLowerCase();
       let body;
       if(ext==='docx') body=await readDocx(f);
       else if(['txt','md','text'].includes(ext) || f.type==='text/plain') body=await f.text();
-      else throw new Error('usa un archivo .txt, .md o .docx');
+      else throw new Error(tr('usa un archivo .txt, .md o .docx'));
       body=body.replace(/\r\n?/g,'\n').trim();
-      if(!body) throw new Error('está vacío');
+      if(!body) throw new Error(tr('está vacío'));
       last=newScript(f.name.replace(/\.[^.]+$/,''),body); ok++;
-    }catch(err){ toast(`No pude importar "${f.name}": ${err.message}`); }
+    }catch(err){ toast(tr('No pude importar "{n}": {e}',{n:f.name,e:err.message})); }
   }
-  if(last){ selectScript(last.id); toast(ok>1?`${ok} guiones importados`:'Guion importado'); }
+  if(last){ selectScript(last.id); showLib(false); toast(ok>1?tr('{n} guiones importados',{n:ok}):tr('Guion importado')); }
 }
 $('sImport').onclick=()=>$('fileIn').click();
 $('fileIn').onchange=e=>{ importFiles([...e.target.files]); e.target.value=''; };
-const dropZone=document.querySelector('#editor .card');
+const dropZone=$('editor');
 ['dragenter','dragover'].forEach(ev=>dropZone.addEventListener(ev,e=>{ if(e.dataTransfer?.types?.includes('Files')){ e.preventDefault(); dropZone.classList.add('drop'); } }));
 ['dragleave','drop'].forEach(ev=>dropZone.addEventListener(ev,()=>dropZone.classList.remove('drop')));
 dropZone.addEventListener('drop',e=>{ if(e.dataTransfer?.files?.length){ e.preventDefault(); importFiles([...e.dataTransfer.files]); } });
+/* Barra de desplazamiento propia */
+function scrollbar(el){
+  const bar=document.createElement('div'), th=document.createElement('i'); bar.className='sbar'; bar.append(th); el.after(bar);
+  const upd=()=>{
+    const over=el.scrollHeight-el.clientHeight; bar.style.display=over>1?'':'none'; if(over<=1) return;
+    const H=bar.clientHeight, h=Math.max(36,H*el.clientHeight/el.scrollHeight);
+    th.style.height=h+'px'; th.style.top=(H-h)*el.scrollTop/over+'px';
+  };
+  const move=e=>{ const r=bar.getBoundingClientRect(), h=th.offsetHeight; el.scrollTop=(e.clientY-r.top-h/2)/(r.height-h)*(el.scrollHeight-el.clientHeight); };
+  bar.onpointerdown=e=>{ e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.classList.add('drag'); move(e); };
+  bar.onpointermove=e=>{ if(bar.classList.contains('drag')) move(e); };
+  bar.onpointerup=bar.onpointercancel=()=>bar.classList.remove('drag');
+  ['scroll','input','sync'].forEach(ev=>el.addEventListener(ev,()=>requestAnimationFrame(upd)));
+  new ResizeObserver(upd).observe(el); new MutationObserver(upd).observe(el,{childList:true});
+}
+scrollbar($('script')); scrollbar($('libList'));
 loadLib(); renderLib();
 
 /* Normalización fonética: ayuda a que "vaca" y "baca", "hola" y "ola" coincidan */
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
-const key = s => s.replace(/ll/g,'y').replace(/qu/g,'k').replace(/c(?=[ei])/g,'s').replace(/z/g,'s').replace(/c/g,'k').replace(/v/g,'b').replace(/w/g,'u').replace(/h/g,'').replace(/(.)\1+/g,'$1');
+const key = s => lang==='en' ? s.replace(/(.)\1+/g,'$1') : s.replace(/ll/g,'y').replace(/qu/g,'k').replace(/c(?=[ei])/g,'s').replace(/z/g,'s').replace(/c/g,'k').replace(/v/g,'b').replace(/w/g,'u').replace(/h/g,'').replace(/(.)\1+/g,'$1');
 let pauseAt={}, pauseEl={}, pauseKeys=[], paraStarts=[0], donePause=new Set(), holdUntil=0, holdKey=-1;
-const pauseLabel=sec=>'Pausa '+(Number.isInteger(sec)?sec:sec.toFixed(1))+' s';
+const pauseLabel=sec=>tr('Pausa {s} s',{s:Number.isInteger(sec)?sec:sec.toFixed(1)});
 function buildText(){
   text.innerHTML=''; words=[]; pauseAt={}; pauseEl={}; paraStarts=[0]; donePause=new Set(); holdUntil=0; holdKey=-1;
   let scale=1, newPara=false;
@@ -483,7 +717,7 @@ function holdTick(now){
   if(!holdUntil) return false;
   const rem=holdUntil-now;
   if(rem<=0){ endHold(); return false; }
-  const lab='Pausa '+Math.ceil(rem/1000)+' s';
+  const lab=tr('Pausa {s} s',{s:Math.ceil(rem/1000)});
   (pauseEl[holdKey]||[]).forEach(el=>{ if(el.textContent!==lab) el.textContent=lab; });
   return true;
 }
@@ -519,16 +753,31 @@ const LAYOUTS={
 };
 let layoutMode=store.get('vista'); if(!LAYOUTS[layoutMode]) layoutMode='full';
 let forced=false, extra=0;
-document.querySelectorAll('.layouts').forEach(g=>g.innerHTML=Object.entries(LAYOUTS).map(([k,[n,g_]])=>`<button class="lay" data-l="${k}"><svg viewBox="0 0 56 40">${box(0,0,56,40,'#1e293b')}${g_}</svg>${n}</button>`).join(''));
+function renderLayouts(){
+  document.querySelectorAll('.layouts').forEach(g=>{
+    g.innerHTML=Object.entries(LAYOUTS).map(([k,[n,g_]])=>`<button class="lay ${k===layoutMode?'on':''}" data-l="${k}"><svg viewBox="0 0 56 40">${box(0,0,56,40,'#1e293b')}${g_}</svg>${tr(n)}</button>`).join('');
+    g.querySelectorAll('.lay').forEach(b=>b.onclick=()=>setLayout(b.dataset.l));
+  });
+}
 function setLayout(k){
   layoutMode=k; store.set('vista',k);
   document.querySelectorAll('.lay').forEach(b=>b.classList.toggle('on',b.dataset.l===k));
-  layout();
+  layout(); renderPreview();
 }
-document.querySelectorAll('.lay').forEach(b=>b.onclick=()=>setLayout(b.dataset.l));
 const busy=()=>counting || recorder?.state==='recording';
 const place=(el,x,y,w,h)=>Object.assign(el.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
 function fit(x,y,w,h){ const r=ratio==='16:9'?16/9:9/16; let a=w, b=w/r; if(b>h){ b=h; a=h*r; } return [x+(w-a)/2,y+(h-b)/2,a,b]; }
+function renderPreview(){
+  const a=$('preview'), W=a.clientWidth, H=a.clientHeight; if(!W||!H) return;
+  const r=ratio==='16:9'?16/9:9/16, w=Math.min(W,H*r), h=w/r;
+  Object.assign($('pvBox').style,{width:w+'px',height:h+'px',left:(W-w)/2+'px',top:(H-h)/2+'px'});
+  const k=(+$('camsz').value||100)/100;
+  const m={full:[[0,0,100,100],[0,0,100,100]],corner:[[100-26*k,3,26*k-2,26*k],[0,30,100,70]],top:[[0,0,100,36*k],[0,36*k,100,100-36*k]],
+    left:[[0,0,34*k,100],[34*k,0,100-34*k,100]],right:[[100-34*k,0,34*k,100],[0,0,100-34*k,100]],none:[null,[0,0,100,100]]}[layoutMode];
+  const set=(el,v)=>{ el.style.display=v?'':'none'; if(v) Object.assign(el.style,{left:v[0]+'%',top:v[1]+'%',width:v[2]+'%',height:v[3]+'%'}); };
+  set($('pvCam'),m[0]); set($('pvText'),m[1]);
+}
+new ResizeObserver(()=>renderPreview()).observe($('preview'));
 function layout(){
   const st=$('studio'); if(st.classList.contains('hidden')) return;
   const W=innerWidth, H=innerHeight;
@@ -568,10 +817,11 @@ async function orient(){
   layout();
 }
 function setRatio(r){
-  if(busy()) return toast('Detén la grabación para cambiar el formato');
+  if(busy()) return toast(tr('Detén la grabación para cambiar el formato'));
   ratio=r;
   document.querySelectorAll('.ratio').forEach(b=>b.classList.toggle('on',b.dataset.r===r));
   [canvas.width,canvas.height] = r==='16:9' ? [1920,1080] : [1080,1920];
+  renderPreview();
   if(!$('studio').classList.contains('hidden')) orient();
 }
 document.querySelectorAll('.ratio').forEach(b=>b.onclick=()=>setRatio(b.dataset.r));
@@ -587,15 +837,15 @@ function camError(msg){ $('camMsg').textContent=msg; $('camErr').classList.remov
 async function startCamera(){
   stopCamera(); const id=++camReq; $('camErr').classList.add('hidden');
   if(!window.isSecureContext || !navigator.mediaDevices?.getUserMedia || location.protocol==='content:')
-    return camError('El navegador bloquea la cámara porque el archivo se abrió de forma local. Súbelo a GitHub Pages y ábrelo con el enlace https en Chrome o Safari.');
+    return camError(tr('El navegador bloquea la cámara porque el archivo se abrió de forma local. Súbelo a GitHub Pages y ábrelo con el enlace https en Chrome o Safari.'));
   try{
     const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080}},audio:{echoCancellation:true,noiseSuppression:true}});
     if(id!==camReq || $('studio').classList.contains('hidden')) return s.getTracks().forEach(t=>t.stop());
     stream=s; video.srcObject=s; await video.play(); initAudio();
   }catch(e){
     if(id!==camReq) return;
-    const m={NotAllowedError:'Permiso denegado. Toca el candado junto a la dirección y permite cámara y micrófono.',NotFoundError:'No se encontró una cámara o un micrófono.',NotReadableError:'La cámara está en uso por otra aplicación. Ciérrala y reintenta.'};
-    camError(m[e.name]||'No se pudo abrir la cámara ('+e.name+').');
+    const m={NotAllowedError:tr('Permiso denegado. Toca el candado junto a la dirección y permite cámara y micrófono.'),NotFoundError:tr('No se encontró una cámara o un micrófono.'),NotReadableError:tr('La cámara está en uso por otra aplicación. Ciérrala y reintenta.')};
+    camError(m[e.name]||tr('No se pudo abrir la cámara ({e}).',{e:e.name}));
   }
 }
 function stopCamera(){ camReq++; stream?.getTracks().forEach(t=>t.stop()); stream=null; video.srcObject=null; closeAudio(); }
@@ -631,7 +881,7 @@ function vadTick(dt,now){
   const speaking=now-lastVoice<400, stale=srOff || now-srAt>3500;
   if(speaking && stale){
     paceAcc+=dt*wps;
-    if(!paceOn){ paceOn=true; setHeard('Sigo el ritmo de tu voz'); }
+    if(!paceOn){ paceOn=true; setHeard(tr('Sigo el ritmo de tu voz')); }
     const adv=paceAcc|0;
     if(adv){ paceAcc-=adv; mark(Math.min(words.length,wi+adv),false,true); }
   } else if(!speaking) paceAcc=0;
@@ -698,18 +948,18 @@ function setPlay(v){
   v && $('voice').checked ? (mark(wi), playing && startVoice()) : stopVoice();
 }
 function setHeard(t){ $('heardText').textContent=t; }
-const LANGS=['es-PE','es-419','es-ES']; let li=0, quick=0, startedAt=0;
+const LANGS={es:['es-PE','es-419','es-ES'],en:['en-US','en-GB']}; let li=0, quick=0, startedAt=0;
 function startVoice(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   stopVoice();
   $('heard').classList.replace('hidden','flex');
   if(!SR){
     srOff=true;
-    if(analyser){ setHeard('Sigo el ritmo de tu voz'); return; }
+    if(analyser){ setHeard(tr('Sigo el ritmo de tu voz')); return; }
     $('voice').checked=false; $('heard').classList.replace('flex','hidden');
-    return toast('Tu navegador no permite seguir la voz. Se usará desplazamiento automático.');
+    return toast(tr('Tu navegador no permite seguir la voz. Se usará desplazamiento automático.'));
   }
-  const r=recog=new SR(); r.lang=LANGS[li]; r.continuous=true; r.interimResults=true; r.maxAlternatives=3;
+  const r=recog=new SR(); r.lang=LANGS[lang][li]||LANGS[lang][0]; r.continuous=true; r.interimResults=true; r.maxAlternatives=3;
   r.onresult=e=>{
     if(recog!==r) return;
     srAt=performance.now(); paceOn=false;
@@ -722,21 +972,21 @@ function startVoice(){
   };
   r.onerror=e=>{
     if(recog!==r) return;
-    if(e.error==='language-not-supported' && li<LANGS.length-1){ li++; return; }
+    if(e.error==='language-not-supported' && li<LANGS[lang].length-1){ li++; return; }
     if(['not-allowed','service-not-allowed','audio-capture','network','language-not-supported'].includes(e.error)){
       srOff=true; recog=null;
-      if(analyser){ setHeard('Sigo el ritmo de tu voz'); toast('El reconocimiento de voz no responde en este equipo. Avanzo al ritmo de tu voz.'); }
-      else{ $('voice').checked=false; stopVoice(); toast('La voz no está disponible. Se usará desplazamiento automático.'); }
+      if(analyser){ setHeard(tr('Sigo el ritmo de tu voz')); toast(tr('El reconocimiento de voz no responde en este equipo. Avanzo al ritmo de tu voz.')); }
+      else{ $('voice').checked=false; stopVoice(); toast(tr('La voz no está disponible. Se usará desplazamiento automático.')); }
     }
   };
   r.onend=()=>{
     if(recog!==r) return;
     quick = performance.now()-startedAt<400 ? quick+1 : 0;
-    if(quick>6){ srOff=true; if(analyser) setHeard('Sigo el ritmo de tu voz'); return; }
-    setTimeout(()=>{ if(recog===r){ try{ r.lang=LANGS[li]; startedAt=performance.now(); r.start(); }catch{} } }, 180);
+    if(quick>6){ srOff=true; if(analyser) setHeard(tr('Sigo el ritmo de tu voz')); return; }
+    setTimeout(()=>{ if(recog===r){ try{ r.lang=LANGS[lang][li]; startedAt=performance.now(); r.start(); }catch{} } }, 180);
   };
   try{ startedAt=performance.now(); r.start() }catch{}
-  setHeard('Te escucho, empieza a leer');
+  setHeard(tr('Te escucho, empieza a leer'));
 }
 /* Compara lo que dices con las siguientes palabras del guion */
 function lev(a,b){
@@ -786,17 +1036,37 @@ function mark(n,instant=false,pace=false){
     const hit=pauseKeys.filter(k=>k>prev && k<=n && k<words.length && !donePause.has(k));
     if(hit.length){ hit.forEach(k=>donePause.add(k)); startHold(hit[hit.length-1]); }
   }
-  if(n>=words.length){ if(playing){ setPlay(false); toast('Terminaste el guion'); } return; }
+  if(n>=words.length){ if(playing){ setPlay(false); toast(tr('Terminaste el guion')); } return; }
   const y=words[n].el.offsetTop-prompt_.clientHeight*anchor;
   prompt_.scrollTo({top:y,behavior:instant?'auto':'smooth'});
 }
 function reset(){ setPlay(false); endHold(); donePause.clear(); pos=0; wi=0; prompt_.scrollTop=0; words.forEach(o=>o.el.classList.remove('read','current')); pauseKeys.forEach(k=>pauseEl[k].forEach(el=>el.classList.remove('read'))); words[0]?.el.classList.add('current'); railV=-1; }
 
-/* Cuenta regresiva de 3 segundos */
+/* Cuenta regresiva configurable con sonido */
+let timerSec=[0,3,5,10].includes(+(store.get('timer')??3)) ? +(store.get('timer')??3) : 3;
+let sound=store.get('sonido')!=='0', sfx;
+function wakeSfx(){ if(!sound) return; try{ sfx??=new (window.AudioContext||window.webkitAudioContext)(); sfx.resume(); }catch{} }
+function beep(freq,dur=.12){
+  if(!sound || !sfx) return;
+  const o=sfx.createOscillator(), g=sfx.createGain(), t=sfx.currentTime;
+  o.frequency.value=freq; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.25,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(sfx.destination); o.start(t); o.stop(t+dur+.02);
+}
+function renderTimer(){
+  document.querySelectorAll('.timers').forEach(g=>{
+    g.innerHTML=[0,3,5,10].map(v=>`<button class="seg ${v===timerSec?'on':''}" data-t="${v}" ${v?'':`title="${tr('Sin temporizador')}" aria-label="${tr('Sin temporizador')}"`}>${v?v+' s':'<i data-lucide="timer-off" class="w-4 h-4"></i>'}</button>`).join('');
+    g.querySelectorAll('button').forEach(b=>b.onclick=e=>{ e.preventDefault(); timerSec=+b.dataset.t; store.set('timer',timerSec); renderTimer(); });
+  });
+  document.querySelectorAll('.snd').forEach(b=>setIcon(b,sound?'volume-2':'volume-x'));
+}
+document.querySelectorAll('.snd').forEach(b=>b.onclick=()=>{ sound=!sound; store.set('sonido',sound?'1':'0'); renderTimer(); wakeSfx(); beep(880); });
 function countdown(done){
-  counting=true; let n=3; $('countdown').classList.remove('hidden'); $('panel').classList.add('hidden');
+  setPanel(false);
+  if(!timerSec) return done();
+  counting=true; let n=timerSec; $('countdown').classList.remove('hidden');
   const tick=()=>{
     if(n===0){ cancelCount(); return done(); }
+    beep(n===1?1175:760, n===1?.28:.12);   /* el último tono suena antes de empezar a grabar */
     $('num').textContent=n--;
     gsap.fromTo('#num',{scale:2,opacity:0},{scale:1,opacity:1,duration:.5,ease:'back.out(2)'});
     gsap.fromTo('#ring',{strokeDashoffset:0},{strokeDashoffset:283,duration:1,ease:'none'});
@@ -821,7 +1091,7 @@ const FF={
         return URL.createObjectURL(new Blob(parts,{type}));
       }catch(e){ err=e; }
     }
-    throw err||new Error('sin red');
+    throw err||new Error(tr('sin red'));
   },
   prefetch(){
     if(!FF.assets){
@@ -836,7 +1106,7 @@ const FF={
     return FF.assets;
   },
   call(type,data,transfer=[]){
-    return new Promise((res,rej)=>{ if(!FF.w) return rej(new Error('cancelado')); const id=++FF.seq; FF.pend.set(id,{res,rej}); FF.w.postMessage({id,type,data},transfer); });
+    return new Promise((res,rej)=>{ if(!FF.w) return rej(new Error(tr('cancelado'))); const id=++FF.seq; FF.pend.set(id,{res,rej}); FF.w.postMessage({id,type,data},transfer); });
   },
   load(){
     return FF.ready || (FF.ready=(async()=>{
@@ -848,14 +1118,14 @@ const FF={
         const p=FF.pend.get(d.id); if(!p) return; FF.pend.delete(d.id);
         d.type==='ERROR' ? p.rej(new Error(d.data)) : p.res(d.data);
       };
-      w.onerror=()=>{ FF.pend.forEach(p=>p.rej(new Error('El conversor falló'))); FF.pend.clear(); };
+      w.onerror=()=>{ FF.pend.forEach(p=>p.rej(new Error(tr('El conversor falló')))); FF.pend.clear(); };
       await FF.call('LOAD',{coreURL:core,wasmURL:wasm});
     })().catch(e=>{ FF.abort(); throw e; }));
   },
   abort(){
     try{ FF.w?.terminate() }catch{}
     FF.w=null; FF.ready=null; FF.onlog=null;
-    FF.pend.forEach(p=>p.rej(new Error('cancelado'))); FF.pend.clear();
+    FF.pend.forEach(p=>p.rej(new Error(tr('cancelado')))); FF.pend.clear();
   },
   async exec(args){ return FF.call('EXEC',{args,timeout:-1}); },
   async del(p){ try{ await FF.call('DELETE_FILE',{path:p}) }catch{} }
@@ -870,7 +1140,7 @@ async function convert(t){
   clearInterval(convTimer);
   convTimer=setInterval(()=>{ if(t.phase==='dl') renderResult(); },400);
   try{
-    if(t.raw.size>450e6) throw new Error('El video es muy pesado para convertirlo aquí');
+    if(t.raw.size>450e6) throw new Error(tr('El video es muy pesado para convertirlo aquí'));
     await FF.load();
     if(id!==convId) return;
     t.phase='run'; renderResult();
@@ -892,10 +1162,10 @@ async function convert(t){
       code=await FF.exec(['-i',inName,'-vf',vf,'-r','30','-c:v','libx264','-preset','ultrafast','-crf','27','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','+faststart','-y','out.mp4']);
     }
     if(id!==convId) return;
-    if(code!==0) throw new Error('ffmpeg terminó con error '+code);
+    if(code!==0) throw new Error(tr('ffmpeg terminó con error {c}',{c:code}));
     const out=await FF.call('READ_FILE',{path:'out.mp4'});
     await FF.del(inName); await FF.del('out.mp4');
-    if(!out || !out.length) throw new Error('archivo vacío');
+    if(!out || !out.length) throw new Error(tr('archivo vacío'));
     if(id!==convId) return;
     t.mp4=new Blob([out],{type:'video/mp4'}); t.mp4Url=URL.createObjectURL(t.mp4); t.state='done'; t.pct=1;
     if($('playback').paused){ const c=$('playback').currentTime; $('playback').src=t.mp4Url; $('playback').currentTime=c; }
@@ -916,30 +1186,30 @@ function renderResult(){
   $('convRetry').classList.toggle('hidden',!(t.state==='failed' && !t.isMp4));
   bar.classList.toggle('ind', working && t.phase==='dl' && FF.got<=0);
   if(working){
-    if(t.phase==='dl'){ $('convMsg').textContent=`Preparando el conversor a MP4 (solo la primera vez, ${mb.toFixed(0)} de 32 MB)`; $('convPct').textContent=''; $('convFill').style.width=(FF.got/FF.total*100)+'%'; }
-    else{ $('convMsg').textContent=t.isMp4?'Optimizando el MP4':'Convirtiendo a MP4'; $('convPct').textContent=t.pct>0?Math.round(t.pct*100)+'%':''; bar.classList.toggle('ind',t.pct<=0); $('convFill').style.width=(t.pct*100)+'%'; }
-  }else if(t.state==='done'){ $('convMsg').textContent='MP4 listo (H.264 + AAC), compatible con Windows, macOS, Android e iPhone'; $('convPct').textContent=''; $('convFill').style.width='100%'; $('convSkip').classList.add('hidden'); }
-  else if(t.state==='failed' && !t.isMp4){ $('convMsg').textContent='No se pudo convertir en este equipo ('+t.err+'). Puedes descargar el WebM o reintentar.'; $('convPct').textContent=''; $('convFill').style.width='0'; }
+    if(t.phase==='dl'){ $('convMsg').textContent=tr('Preparando el conversor a MP4 (solo la primera vez, {n} de 32 MB)',{n:mb.toFixed(0)}); $('convPct').textContent=''; $('convFill').style.width=(FF.got/FF.total*100)+'%'; }
+    else{ $('convMsg').textContent=t.isMp4?tr('Optimizando el MP4'):tr('Convirtiendo a MP4'); $('convPct').textContent=t.pct>0?Math.round(t.pct*100)+'%':''; bar.classList.toggle('ind',t.pct<=0); $('convFill').style.width=(t.pct*100)+'%'; }
+  }else if(t.state==='done'){ $('convMsg').textContent=tr('MP4 listo (H.264 + AAC), compatible con Windows, macOS, Android e iPhone'); $('convPct').textContent=''; $('convFill').style.width='100%'; $('convSkip').classList.add('hidden'); }
+  else if(t.state==='failed' && !t.isMp4){ $('convMsg').textContent=tr('No se pudo convertir en este equipo ({e}). Puedes descargar el WebM o reintentar.',{e:t.err}); $('convPct').textContent=''; $('convFill').style.width='0'; }
   /* botón de descarga */
   const dl=$('download'), chip=$('rfmt');
-  let href=null, label='Descargar MP4', name=`teleprompter-${t.shape}-${t.id}.mp4`;
+  let href=null, label=tr('Descargar MP4'), name=`teleprompter-${t.shape}-${t.id}.mp4`;
   if(t.mp4){ href=t.mp4Url; }
   else if(t.isMp4){ href=t.rawUrl; }
-  else if(t.state==='failed'){ href=t.rawUrl; label='Descargar WebM'; name=`teleprompter-${t.shape}-${t.id}.webm`; }
-  else label='Convirtiendo a MP4...';
+  else if(t.state==='failed'){ href=t.rawUrl; label=tr('Descargar WebM'); name=`teleprompter-${t.shape}-${t.id}.webm`; }
+  else label=tr('Convirtiendo a MP4...');
   $('dlText').textContent=label;
   if(href){ dl.href=href; dl.download=name; dl.classList.remove('off'); } else { dl.removeAttribute('href'); dl.classList.add('off'); }
   t.file={name,url:href};
-  chip.textContent = t.mp4||t.isMp4 ? 'MP4' : (t.state==='failed'?'WebM':'Convirtiendo');
+  chip.textContent = t.mp4||t.isMp4 ? 'MP4' : (t.state==='failed'?'WebM':tr('Convirtiendo'));
   chip.className='chip '+(t.mp4?'ok':(t.isMp4?'':'warn'));
   if(navigator.canShare && href && !working){ try{ $('share').classList.toggle('hidden',!navigator.canShare({files:[new File([t.mp4||t.raw],name,{type:t.mp4?'video/mp4':t.raw.type})]})); }catch{ $('share').classList.add('hidden'); } }
   else $('share').classList.add('hidden');
 }
-$('convSkip').onclick=()=>{ if(!take) return; convId++; clearInterval(convTimer); FF.abort(); take.state='failed'; take.err='omitido'; renderResult(); };
+$('convSkip').onclick=()=>{ if(!take) return; convId++; clearInterval(convTimer); FF.abort(); take.state='failed'; take.err=tr('omitido'); renderResult(); };
 $('convRetry').onclick=()=>{ if(take){ take.state='idle'; convert(take); } };
 $('share').onclick=async()=>{
   const t=take; if(!t) return;
-  try{ const b=t.mp4||t.raw; await navigator.share({files:[new File([b],t.file.name,{type:b.type})],title:'Mi grabación'}); }catch{}
+  try{ const b=t.mp4||t.raw; await navigator.share({files:[new File([b],t.file.name,{type:b.type})],title:tr('Mi grabación')}); }catch{}
 };
 
 /* ====== Reproductor propio ====== */
@@ -991,8 +1261,8 @@ function fitPlayer(){
 /* Grabación (el texto no aparece en el video). Se graba directo en MP4 si el navegador puede */
 const REC_TYPES=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
 function startRec(){
-  if(!stream) return toast('La cámara todavía no está lista');
-  if(!window.MediaRecorder) return toast('Este navegador no permite grabar video');
+  if(!stream) return toast(tr('La cámara todavía no está lista'));
+  if(!window.MediaRecorder) return toast(tr('Este navegador no permite grabar video'));
   FF.prefetch();
   const out=canvas.captureStream(30); stream.getAudioTracks().forEach(t=>out.addTrack(t));
   const type=REC_TYPES.find(t=>MediaRecorder.isTypeSupported(t));
@@ -1026,14 +1296,14 @@ function stopRec(){
   $('dot').className='w-2.5 h-2.5 rounded-full bg-slate-500';
   setIcon($('rec'),'circle','fill-white w-7 h-7');
 }
-$('rec').onclick=()=>{ wakeAudio(); if(counting) return cancelCount(); recorder?.state==='recording' ? stopRec() : countdown(startRec); };
-$('play').onclick=()=>{ wakeAudio(); if(counting) return cancelCount(); playing ? setPlay(false) : countdown(()=>setPlay(true)); };
+$('rec').onclick=()=>{ wakeAudio(); wakeSfx(); if(counting) return cancelCount(); recorder?.state==='recording' ? stopRec() : countdown(startRec); };
+$('play').onclick=()=>{ wakeAudio(); wakeSfx(); if(counting) return cancelCount(); playing ? setPlay(false) : countdown(()=>setPlay(true)); };
 $('restart').onclick=reset;
 
 /* Navegación y ajustes */
 async function keepAwake(){ try{ wake=await navigator.wakeLock?.request('screen') }catch{} }
 $('open').onclick=()=>{
-  if(!$('script').value.trim()) return toast('Escribe tu guion primero');
+  if(!$('script').value.trim()) return toast(tr('Escribe tu guion primero'));
   $('editor').classList.add('hidden'); $('studio').classList.remove('hidden');
   buildText(); setRatio(ratio); reset(); layout(); startCamera(); keepAwake();
   gsap.from('#bar',{y:-50,opacity:0,duration:.5,clearProps:'all'});
@@ -1041,13 +1311,32 @@ $('open').onclick=()=>{
   gsap.from('#reader',{scale:.9,opacity:0,duration:.6,ease:'power3.out',clearProps:'transform,opacity'});
 };
 $('back').onclick=()=>{
-  if(recorder?.state==='recording') return toast('Detén la grabación antes de volver');
-  cancelCount(); setPlay(false); stopCamera(); wake?.release(); $('panel').classList.add('hidden');
-  $('studio').classList.add('hidden'); screen.orientation?.unlock?.(); if(document.fullscreenElement) document.exitFullscreen(); $('editor').classList.remove('hidden');
+  if(recorder?.state==='recording') return toast(tr('Detén la grabación antes de volver'));
+  cancelCount(); setPlay(false); stopCamera(); wake?.release(); setPanel(false);
+  $('studio').classList.add('hidden'); screen.orientation?.unlock?.(); if(document.fullscreenElement) document.exitFullscreen(); $('editor').classList.remove('hidden'); renderList(); renderPreview();
 };
-$('settings').onclick=()=>{ const p=$('panel'); p.classList.toggle('hidden'); if(!p.classList.contains('hidden')) gsap.fromTo(p,{opacity:0},{opacity:1,duration:.3}); };
-$('full').onclick=()=>document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
-$('switch').onclick=()=>{ if(recorder?.state==='recording') return toast('Detén la grabación primero'); facing=facing==='user'?'environment':'user'; $('mirror').checked=facing==='user'; apply(); startCamera(); };
+function setPanel(v){
+  const p=$('panel'); if(p.classList.contains('hidden')===!v) return;
+  p.classList.toggle('hidden',!v);
+  setIcon($('settings'),v?'x':'sliders-horizontal'); $('settings').title=v?tr('Cerrar ajustes'):tr('Ajustes');
+  if(v) gsap.fromTo(p,{opacity:0},{opacity:1,duration:.3});
+}
+$('settings').onclick=()=>setPanel($('panel').classList.contains('hidden'));
+$('panelClose').onclick=()=>setPanel(false);
+$('full').onclick=()=>{
+  const d=document, el=d.documentElement;
+  if(d.fullscreenElement||d.webkitFullscreenElement) (d.exitFullscreen||d.webkitExitFullscreen).call(d);
+  else if(el.requestFullscreen) el.requestFullscreen().catch(()=>toast(tr('Este navegador no permite pantalla completa')));
+  else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  else toast(tr('Este navegador no permite pantalla completa'));
+};
+function fsIcons(){
+  const el=document.fullscreenElement||document.webkitFullscreenElement;
+  setIcon($('full'),el?'minimize':'maximize'); $('full').title=el?tr('Salir de pantalla completa'):tr('Pantalla completa');
+  setIcon($('vpFull'),el?'minimize':'maximize');
+}
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,fsIcons));
+$('switch').onclick=()=>{ if(recorder?.state==='recording') return toast(tr('Detén la grabación primero')); facing=facing==='user'?'environment':'user'; $('mirror').checked=facing==='user'; apply(); startCamera(); };
 function paintRanges(){ document.querySelectorAll('input[type=range]').forEach(r=>{ const mn=+r.min||0, mx=+r.max||100; r.style.setProperty('--p',((r.value-mn)/(mx-mn)*100)+'%'); }); }
 function apply(){
   $('vSpeed').textContent=$('speed').value; $('vSize').textContent=$('size').value; $('vCam').textContent=$('camsz').value+'%';
@@ -1058,7 +1347,7 @@ function apply(){
 }
 $('retry').onclick=startCamera;
 $('hideErr').onclick=()=>$('camErr').classList.add('hidden');
-$('flip180').onclick=()=>{ if(busy()) return toast('Detén la grabación primero'); extra=(extra+1)%4; };
+$('flip180').onclick=()=>{ if(busy()) return toast(tr('Detén la grabación primero')); extra=(extra+1)%4; };
 ['speed','size','dim','mirror','mtext','camsz'].forEach(i=>$(i).oninput=apply);
 $('voice').onchange=()=>{ if(playing) setPlay(true); };
 $('close').onclick=()=>{
@@ -1069,6 +1358,7 @@ $('close').onclick=()=>{
   $('result').classList.add('hidden'); reset();
 };
 addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ showLib(false); setPanel(false); }
   if($('studio').classList.contains('hidden')) return;
   if(!$('result').classList.contains('hidden')){
     const k=e.key.toLowerCase();
@@ -1095,7 +1385,7 @@ function loadScript(urls,check){
     if(check()) return res();
     let i=0;
     const next=()=>{
-      if(i>=urls.length) return rej(new Error('no se pudo cargar'));
+      if(i>=urls.length) return rej(new Error(tr('no se pudo cargar')));
       const sc=document.createElement('script'); sc.src=urls[i++];
       sc.onload=()=>check()?res():next(); sc.onerror=()=>{ sc.remove(); next(); };
       document.head.append(sc);
@@ -1107,17 +1397,17 @@ const RM={peer:null,id:null,conns:new Set(),timer:0};
 const rmStatus=t=>{ $('rmStatus').textContent=t; };
 function rmUpdate(){
   const n=RM.conns.size;
-  rmStatus(n ? (n===1?'Celular conectado':n+' celulares conectados') : 'Esperando que escanees el código...');
+  rmStatus(n ? (n===1?tr('Celular conectado'):tr('{n} celulares conectados',{n})) : tr('Esperando que escanees el código...'));
   $('rmStop').classList.toggle('hidden',!RM.peer);
 }
 function rmDraw(){
-  const url=location.origin+location.pathname+'?remote='+RM.id;
+  const url=location.origin+location.pathname+'?remote='+RM.id+'&lang='+lang;
   $('rmLink').textContent=url;
   loadScript(QR_URLS,()=>window.qrcode).then(()=>{
     const q=qrcode(0,'M'); q.addData(url); q.make();
     $('rmQr').innerHTML=q.createSvgTag({scalable:true,margin:0});
     const v=$('rmQr').firstElementChild; if(v){ v.style.width='100%'; v.style.height='100%'; }
-  }).catch(()=>{ $('rmQr').textContent='No se pudo dibujar el QR. Copia el enlace.'; });
+  }).catch(()=>{ $('rmQr').textContent=tr('No se pudo dibujar el QR. Copia el enlace.'); });
   rmUpdate();
 }
 function rmOpenPeer(tries){
@@ -1126,7 +1416,7 @@ function rmOpenPeer(tries){
   p.on('open',rmDraw);
   p.on('connection',c=>{
     RM.conns.add(c);
-    c.on('open',()=>{ rmUpdate(); toast('Control remoto conectado'); sendState(); });
+    c.on('open',()=>{ rmUpdate(); toast(tr('Control remoto conectado')); sendState(); });
     c.on('data',rmData);
     const gone=()=>{ RM.conns.delete(c); rmUpdate(); };
     c.on('close',gone); c.on('error',gone);
@@ -1134,23 +1424,23 @@ function rmOpenPeer(tries){
   p.on('disconnected',()=>{ try{ p.reconnect() }catch{} });
   p.on('error',e=>{
     if(e.type==='unavailable-id' && tries<3){ try{ p.destroy() }catch{} RM.peer=null; return rmOpenPeer(tries+1); }
-    rmStatus('No se pudo conectar ('+e.type+'). Revisa tu internet.');
+    rmStatus(tr('No se pudo conectar ({e}). Revisa tu internet.',{e:e.type}));
   });
   if(!RM.timer) RM.timer=setInterval(()=>{ if(RM.conns.size) sendState(); },500);
 }
 async function remoteStart(){
-  $('rmModal').classList.remove('hidden'); $('panel').classList.add('hidden');
+  $('rmModal').classList.remove('hidden'); setPanel(false);
   if(RM.peer){ rmDraw(); return; }
-  rmStatus('Preparando la conexión...');
+  rmStatus(tr('Preparando la conexión...'));
   try{ await loadScript(PEER_URLS,()=>window.Peer); }
-  catch{ return rmStatus('No se pudo cargar el servicio de conexión. Revisa tu internet.'); }
+  catch{ return rmStatus(tr('No se pudo cargar el servicio de conexión. Revisa tu internet.')); }
   rmOpenPeer(0);
 }
 function remoteStop(){
   RM.conns.forEach(c=>{ try{ c.close() }catch{} }); RM.conns.clear();
   try{ RM.peer?.destroy() }catch{}
   RM.peer=null; RM.id=null; clearInterval(RM.timer); RM.timer=0;
-  $('rmQr').innerHTML=''; $('rmLink').textContent=''; rmStatus('Control remoto desactivado'); $('rmStop').classList.add('hidden');
+  $('rmQr').innerHTML=''; $('rmLink').textContent=''; rmStatus(tr('Control remoto desactivado')); $('rmStop').classList.add('hidden');
 }
 function stateObj(){
   const a=Math.max(0,wi-2), ctxT=words.slice(a,wi+7).map(o=>o.el.textContent).join(' ');
@@ -1180,37 +1470,37 @@ function rmData(d){
 $('remoteBtn').onclick=remoteStart;
 $('rmClose').onclick=()=>$('rmModal').classList.add('hidden');
 $('rmStop').onclick=remoteStop;
-$('rmCopy').onclick=async()=>{ try{ await navigator.clipboard.writeText($('rmLink').textContent); toast('Enlace copiado'); }catch{ toast('Copia el enlace a mano'); } };
+$('rmCopy').onclick=async()=>{ try{ await navigator.clipboard.writeText($('rmLink').textContent); toast(tr('Enlace copiado')); }catch{ toast(tr('Copia el enlace a mano')); } };
 
 /* Pantalla del celular que controla (se abre con ?remote=CODIGO) */
 function initRemote(hostId){
   $('editor').classList.add('hidden'); $('remote').classList.remove('hidden');
-  document.title='Control remoto | Teleprompter Studio';
+  document.title=tr('Control remoto | Teleprompter Studio');
   let peer=null, conn=null, tries=0, timer=0, seeking=false;
   const st=(t,c)=>{ $('rcStatus').textContent=t; $('rcStatus').className='chip '+c; };
   const send=o=>{ try{ conn && conn.open && conn.send(o) }catch{} };
-  const retry=()=>{ if(timer) return; st('Reconectando','warn'); timer=setTimeout(()=>{ timer=0; connect(); },Math.min(5000,800*(++tries))); };
+  const retry=()=>{ if(timer) return; st(tr('Reconectando'),'warn'); timer=setTimeout(()=>{ timer=0; connect(); },Math.min(5000,800*(++tries))); };
   function connect(){
     try{ peer?.destroy() }catch{}
-    st('Conectando','warn');
+    st(tr('Conectando'),'warn');
     const p=peer=new Peer();
     p.on('open',()=>{
       const c=conn=p.connect(hostId,{reliable:true});
-      c.on('open',()=>{ tries=0; st('Conectado','ok'); send({a:'hello'}); });
+      c.on('open',()=>{ tries=0; st(tr('Conectado'),'ok'); send({a:'hello'}); });
       c.on('data',onState); c.on('close',retry); c.on('error',retry);
     });
-    p.on('error',e=>{ st(e.type==='peer-unavailable'?'El equipo principal no está':'Error de conexión','warn'); retry(); });
+    p.on('error',e=>{ st(e.type==='peer-unavailable'?tr('El equipo principal no está'):tr('Error de conexión'),'warn'); retry(); });
   }
   function onState(d){
     if(!d || d.t!=='state') return;
-    $('rcCtx').textContent=d.ctx||'...'; $('rcTime').textContent=d.rec?'Grabando '+d.time:'';
-    $('rcState').textContent=d.counting?'Cuenta regresiva':(d.playing?'Reproduciendo':'En pausa');
+    $('rcCtx').textContent=d.ctx||'...'; $('rcTime').textContent=d.rec?tr('Grabando {t}',{t:d.time}):'';
+    $('rcState').textContent=d.counting?tr('Cuenta regresiva'):(d.playing?tr('Reproduciendo'):tr('En pausa'));
     if(!seeking) $('rcSeek').value=Math.round((d.prog||0)*1000);
     $('rcSeek').style.setProperty('--p',(d.prog||0)*100+'%');
     $('rcSpeed').textContent=d.speed; $('rcSize').textContent=d.size; $('rcCam').textContent=d.cam+'%';
-    $('rcPlayT').textContent=d.playing||d.counting?'Pausar':'Iniciar';
+    $('rcPlayT').textContent=d.playing||d.counting?tr('Pausar'):tr('Iniciar');
     const pl=d.playing||d.counting; if($('rcPlayI').dataset.s!==String(pl)){ $('rcPlayI').dataset.s=String(pl); setIcon($('rcPlayI'),pl?'pause':'play'); }
-    $('rcRecT').textContent=d.rec?'Detener':'Grabar';
+    $('rcRecT').textContent=d.rec?tr('Detener'):tr('Grabar');
     $('rcNote').classList.toggle('hidden',d.studio);
   }
   $('rcPlay').onclick=()=>send({a:'play'}); $('rcRec').onclick=()=>send({a:'rec'});
@@ -1220,12 +1510,28 @@ function initRemote(hostId){
   $('rcSeek').addEventListener('input',e=>{ seeking=true; e.target.style.setProperty('--p',e.target.value/10+'%'); send({a:'seek',f:e.target.value/1000}); });
   ['change','pointerup','touchend'].forEach(ev=>$('rcSeek').addEventListener(ev,()=>{ seeking=false; }));
   navigator.wakeLock?.request('screen').catch(()=>{});
-  loadScript(PEER_URLS,()=>window.Peer).then(connect).catch(()=>st('Sin internet','warn'));
+  loadScript(PEER_URLS,()=>window.Peer).then(connect).catch(()=>st(tr('Sin internet'),'warn'));
 }
 
 { const c=store.get('camsz'); if(c) $('camsz').value=c; }
-icons(); apply(); setLayout(layoutMode); setRatio('16:9');
-gsap.from('.card',{y:50,opacity:0,duration:.8,ease:'power3.out'});
+/* Cambio de idioma en todo el sistema */
+function applyLang(){
+  translateStatic(); renderLayouts(); renderTimer();
+  document.querySelectorAll('.langs').forEach(g=>{
+    g.innerHTML=[['es','ES'],['en','EN']].map(([k,n])=>`<button class="seg ${k===lang?'on':''}" data-lg="${k}" lang="${k}">${n}</button>`).join('');
+    g.querySelectorAll('button').forEach(b=>b.onclick=()=>setLang(b.dataset.lg));
+  });
+  renderLib(); setLayout(layoutMode); icons();
+}
+function setLang(l){
+  if(l===lang) return;
+  const c=cur(), was=[DEFAULT_SCRIPT,DEFAULT_EN].includes(c.text);
+  lang=l; li=0; store.set('idioma',l);
+  if(was){ c.text=l==='en'?DEFAULT_EN:DEFAULT_SCRIPT; if(['Mi guion','My script'].includes(c.name)) c.name=tr('Mi guion'); saveLib(); }
+  applyLang();
+}
+icons(); apply(); applyLang(); setRatio('16:9');
+gsap.from('.card',{y:40,opacity:0,duration:.7,stagger:.12,ease:'power3.out',clearProps:'all'});
 { const rid=new URLSearchParams(location.search).get('remote'); if(rid && /^[\w-]{4,40}$/.test(rid)) initRemote(rid); }
 </script>
 </body>

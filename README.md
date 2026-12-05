@@ -1,20 +1,29 @@
 <div align="center">
 
-# Teleprompter Studio
+<img src="assets/banner.svg" alt="Teleprompter Studio" width="100%">
 
-**Lee tu guion mirando a la cámara. Graba en 16:9 o 9:16 y descarga en MP4.**
+### Tu voz marca el ritmo. Tú solo mira a la cámara.
+
+Escribe el guion, elige el encuadre y graba en 16:9 o 9:16 con descarga en MP4.<br>
 Todo en tu navegador, sin instalar nada y sin subir tu video a ningún servidor.
 
 [![Demo en vivo](https://img.shields.io/badge/demo-en%20vivo-22d3ee?style=for-the-badge&logo=githubpages&logoColor=white)](https://analizajech.github.io/teleprompter/)
-![HTML](https://img.shields.io/badge/HTML-100%25-e34c26?style=for-the-badge&logo=html5&logoColor=white)
+[![Autor](https://img.shields.io/badge/Analiza%20Jech-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AnalizaJech)
+![HTML](https://img.shields.io/badge/HTML-un%20solo%20archivo-e34c26?style=for-the-badge&logo=html5&logoColor=white)
 ![Sin backend](https://img.shields.io/badge/backend-ninguno-8b5cf6?style=for-the-badge)
 ![Licencia](https://img.shields.io/badge/licencia-MIT-34d399?style=for-the-badge)
 
-[Probar ahora](https://analizajech.github.io/teleprompter/) · [Reportar un problema](https://github.com/AnalizaJech/teleprompter/issues)
+[Probar ahora](https://analizajech.github.io/teleprompter/) · [Funciones](#funciones) · [Cómo se usa](#cómo-se-usa) · [Reportar un problema](https://github.com/AnalizaJech/teleprompter/issues)
 
 </div>
 
 ---
+
+## Vista previa
+
+| Inicio en dos paneles | Biblioteca de guiones |
+|---|---|
+| ![Pantalla de inicio](assets/inicio.png) | ![Biblioteca de guiones](assets/guiones.png) |
 
 ## Qué es
 
@@ -32,7 +41,11 @@ Creado por **[Analiza Jech](https://github.com/AnalizaJech)** (Jorge Cáceres).
 | **Grabación a MP4** | Graba directo en MP4 cuando el navegador puede y, si no, lo convierte a MP4 (H.264 + AAC) para que Windows, macOS, Android e iPhone lo abran y lo muevan sin problemas. |
 | **Reproductor propio** | Barra de progreso, velocidad, silencio, pantalla completa y atajos de teclado. |
 | **Barra de progreso del guion** | A la derecha del texto. Toca o arrastra para saltar a cualquier parte. |
-| **Varios guiones** | Guarda todos los guiones que quieras en tu navegador, cámbialos desde una lista y ponles nombre. |
+| **Mis guiones** | Todo se gestiona en un panel lateral: crear, elegir, editar (título y contenido), importar, exportar y eliminar guiones, con ventanas de confirmación propias. |
+| **Inicio sin desorden** | En laptop, guion a la izquierda y cámara a la derecha, con vista previa del encuadre y sin scroll de página. |
+| **Cuenta regresiva** | Sin temporizador o de 3, 5 o 10 segundos, con sonido que puedes silenciar. |
+| **Exportar guiones** | Descarga cualquier guion como `.txt` o `.docx` desde **Mis guiones**. |
+| **Español e inglés** | El botón **ES / EN** cambia toda la interfaz y el idioma del reconocimiento de voz. |
 | **Importar archivos** | Arrastra o elige archivos `.txt`, `.md` o `.docx` y cada uno se convierte en un guion nuevo. |
 | **Marcas en el guion** | Pausas y cambios de tamaño de letra escritos dentro del texto (ver más abajo). |
 | **Control remoto** | Maneja el teleprompter desde otro celular escaneando un código QR: iniciar, grabar, saltar de párrafo, velocidad y tamaños. |
@@ -42,22 +55,24 @@ Creado por **[Analiza Jech](https://github.com/AnalizaJech)** (Jorge Cáceres).
 ## Cómo se usa
 
 1. Abre la [demo](https://analizajech.github.io/teleprompter/) en **Chrome, Edge o Safari** con conexión https.
-2. Pega tu guion y elige la ubicación de la cámara y el formato.
+2. Pega tu guion, o créalo y edítalo desde el botón **Mis guiones** (arriba a la derecha). Luego elige ubicación de la cámara, formato y cuenta regresiva.
 3. Toca **Abrir estudio** y permite cámara y micrófono.
 4. Ajusta tamaño de letra, velocidad y tamaño de la cámara en el botón de ajustes.
-5. Presiona el botón rojo. Tras una cuenta regresiva de 3 segundos empieza a grabar y a seguirte.
+5. Presiona el botón rojo. Tras la cuenta regresiva que elegiste empieza a grabar y a seguirte.
 6. Al terminar, revisa el video y toca **Descargar MP4** (o **Compartir** en celular).
 
 ### Marcas dentro del guion
 
-Escríbelas entre corchetes o usa los botones **Insertar marca** bajo el cuadro de texto.
+Escríbelas entre corchetes o usa los botones con icono bajo el cuadro de texto.
 
 | Marca | Qué hace |
 |---|---|
-| `[pausa]` o `[pausa 3]` | Detiene el texto 2 segundos (o los que indiques, hasta 30). Con seguimiento por voz solo aparece el aviso y la cuenta regresiva. |
+| `[pausa]`, `[pausa 3]` o `[pause 3]` | Detiene el texto 2 segundos (o los que indiques, hasta 30). Con seguimiento por voz solo aparece el aviso y la cuenta regresiva. |
 | `[grande]` | Letra más grande desde ese punto |
 | `[pequeño]` | Letra más pequeña desde ese punto |
 | `[normal]` | Vuelve al tamaño normal |
+
+En inglés puedes usar `[pause]`, `[big]`, `[small]` y `[normal]`.
 
 Ejemplo:
 
@@ -109,14 +124,13 @@ Cuando el navegador graba en un formato poco compatible (WebM, o MP4 con códecs
 
 ## Tecnologías
 
-HTML, CSS y JavaScript sin framework, con [Tailwind CSS](https://tailwindcss.com/) (CDN), [Lucide](https://lucide.dev/) para los iconos, [GSAP](https://gsap.com/) para las animaciones, la Web Speech API, MediaRecorder, [ffmpeg.wasm](https://ffmpegwasm.netlify.app/), [PeerJS](https://peerjs.com/) para el control remoto y [qrcode-generator](https://github.com/kazuhikoga/qrcode-generator) para el QR.
+HTML, CSS y JavaScript sin framework, con [Tailwind CSS](https://tailwindcss.com/) (CDN), [Lucide](https://lucide.dev/) para los iconos, [GSAP](https://gsap.com/) para las animaciones, la Web Speech API, MediaRecorder, [ffmpeg.wasm](https://ffmpegwasm.netlify.app/), [PeerJS](https://peerjs.com/) para el control remoto y [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) para el QR.
 
-## Ideas para más adelante
+## Autor
 
-- [ ] Guardar los guiones también en la nube (hoy solo viven en tu navegador)
-- [ ] Exportar un guion a `.txt` o `.docx`
-- [ ] Más marcas: color de resaltado y velocidad por tramo
-- [ ] Modo oscuro y claro para el texto
+**Jorge Cáceres**, Ingeniero de Sistemas y creador de **Analiza Jech**, desde San Vicente de Cañete, Perú.
+
+[GitHub](https://github.com/AnalizaJech) · [Portafolio](https://analizajech.github.io)
 
 ## Licencia
 
