@@ -240,7 +240,7 @@ button,select,label:has(input[type=checkbox]),input[type=checkbox],input[type=ra
       <h2 class="font-bold flex items-center gap-2"><i data-lucide="camera" class="w-5 h-5 text-cyan-300"></i>Cámara y grabación</h2>
       <div id="preview"><div id="pvBox"><div id="pvCam"><i data-lucide="user-round"></i></div><div id="pvText"><b style="width:70%"></b><b style="width:55%"></b><b style="width:64%"></b></div></div></div>
       <div class="grid3 layouts"></div>
-      <div class="row"><span class="text-sm text-slate-300">Formato</span>
+      <div class="row"><span class="text-sm text-slate-300 flex items-center gap-2"><i data-lucide="ratio" class="w-4 h-4 text-cyan-300"></i><span>Formato</span></span>
         <div class="segs"><button class="seg ratio on" data-r="16:9"><i data-lucide="monitor" class="w-4 h-4"></i>16:9</button><button class="seg ratio" data-r="9:16"><i data-lucide="smartphone" class="w-4 h-4"></i>9:16</button></div>
       </div>
       <div class="row"><span class="text-sm text-slate-300 flex items-center gap-2"><i data-lucide="timer" class="w-4 h-4 text-cyan-300"></i><span>Cuenta regresiva</span></span>
@@ -306,7 +306,6 @@ button,select,label:has(input[type=checkbox]),input[type=checkbox],input[type=ra
     <div id="reader">
       <div id="shade"></div>
       <div id="prompt"><div id="text"></div></div>
-      <div id="guide"><i data-lucide="chevron-right"></i><i data-lucide="chevron-left"></i></div>
       <div id="rail" title="Progreso del guion, toca o arrastra para saltar"><div id="railFill"></div><div id="railThumb"></div></div>
     </div>
   </main>
@@ -325,7 +324,6 @@ button,select,label:has(input[type=checkbox]),input[type=checkbox],input[type=ra
   </div>
 
   <div id="panel" class="hidden glass rounded-3xl p-4 space-y-3 text-sm">
-    <div id="panelHead"><p class="font-bold">Ajustes</p><button id="panelClose" class="pill" title="Cerrar ajustes"><i data-lucide="x"></i></button></div>
     <p class="font-semibold">Ubicación de la cámara</p>
     <div class="grid3 layouts"></div>
     <div class="row"><span class="flex items-center gap-2"><i data-lucide="timer" class="w-4 h-4 text-cyan-300"></i><span>Cuenta regresiva</span></span><div class="flex items-center gap-2"><div class="segs timers"></div><button class="pill snd" title="Sonido de la cuenta regresiva"></button></div></div>
@@ -802,8 +800,7 @@ function layout(){
   const font=Math.max(22,Math.min(Math.min(sw,sh)*$('size').value/100, t[2]*.16));
   text.style.fontSize=font+'px';
   text.style.paddingTop=t[3]*anchor+'px'; text.style.paddingBottom=t[3]*.8+'px';
-  $('guide').style.top=(anchor*100+2)+'%';
-  $('shade').style.opacity=layoutMode==='full'||layoutMode==='corner' ? $('dim').value/100 : 0;
+    $('shade').style.opacity=layoutMode==='full'||layoutMode==='corner' ? $('dim').value/100 : 0;
   if(words[wi]) { pos=Math.max(0,words[wi].el.offsetTop-t[3]*anchor); prompt_.scrollTop=pos; }
   fitPlayer();
 }
@@ -1322,7 +1319,6 @@ function setPanel(v){
   if(v) gsap.fromTo(p,{opacity:0},{opacity:1,duration:.3});
 }
 $('settings').onclick=()=>setPanel($('panel').classList.contains('hidden'));
-$('panelClose').onclick=()=>setPanel(false);
 $('full').onclick=()=>{
   const d=document, el=d.documentElement;
   if(d.fullscreenElement||d.webkitFullscreenElement) (d.exitFullscreen||d.webkitExitFullscreen).call(d);
