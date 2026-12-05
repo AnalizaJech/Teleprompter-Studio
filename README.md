@@ -7,13 +7,16 @@
 Escribe el guion, elige el encuadre y graba en 16:9 o 9:16 con descarga en MP4.<br>
 Todo en tu navegador, sin instalar nada y sin subir tu video a ningún servidor.
 
-[![Demo en vivo](https://img.shields.io/badge/demo-en%20vivo-22d3ee?style=for-the-badge&logo=githubpages&logoColor=white)](https://analizajech.github.io/teleprompter/)
-[![Autor](https://img.shields.io/badge/Analiza%20Jech-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AnalizaJech)
+[![Demo en vivo](https://img.shields.io/badge/demo-en%20vivo-22d3ee?style=for-the-badge&logo=githubpages&logoColor=white)](https://analizajech.github.io/Teleprompter-Studio/)
+[![Portafolio](https://img.shields.io/badge/Portafolio-Analiza%20Jech-8b5cf6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://analizajech.github.io/)
 ![HTML](https://img.shields.io/badge/HTML-un%20solo%20archivo-e34c26?style=for-the-badge&logo=html5&logoColor=white)
 ![Sin backend](https://img.shields.io/badge/backend-ninguno-8b5cf6?style=for-the-badge)
 ![Licencia](https://img.shields.io/badge/licencia-MIT-34d399?style=for-the-badge)
 
-[Probar ahora](https://analizajech.github.io/teleprompter/) · [Funciones](#funciones) · [Cómo se usa](#cómo-se-usa) · [Reportar un problema](https://github.com/AnalizaJech/teleprompter/issues)
+<a href="https://analizajech.github.io/Teleprompter-Studio/"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F%20Probar%20ahora-22d3ee?style=for-the-badge&logoColor=white" alt="Probar ahora"></a>
+<a href="#funciones"><img src="https://img.shields.io/badge/%F0%9F%93%8B%20Funciones-1e293b?style=for-the-badge" alt="Funciones"></a>
+<a href="#cómo-se-usa"><img src="https://img.shields.io/badge/%F0%9F%93%96%20C%C3%B3mo%20se%20usa-1e293b?style=for-the-badge" alt="Cómo se usa"></a>
+<a href="https://github.com/AnalizaJech/teleprompter/issues"><img src="https://img.shields.io/badge/%F0%9F%90%9B%20Reportar%20un%20problema-ef4444?style=for-the-badge" alt="Reportar un problema"></a>
 
 </div>
 
@@ -29,7 +32,7 @@ Todo en tu navegador, sin instalar nada y sin subir tu video a ningún servidor.
 
 Teleprompter Studio es un teleprompter web de un solo archivo (`index.html`) pensado para creadores de contenido, estudiantes y cualquiera que necesite grabarse leyendo sin perder el contacto visual con la cámara. Escribes o pegas tu guion, eliges dónde va la cámara, y el texto te sigue mientras hablas.
 
-Creado por **[Analiza Jech](https://github.com/AnalizaJech)** (Jorge Cáceres).
+Creado por **[Analiza Jech](https://analizajech.github.io/)**.
 
 ## Funciones
 
@@ -54,7 +57,7 @@ Creado por **[Analiza Jech](https://github.com/AnalizaJech)** (Jorge Cáceres).
 
 ## Cómo se usa
 
-1. Abre la [demo](https://analizajech.github.io/teleprompter/) en **Chrome, Edge o Safari** con conexión https.
+1. Abre la [demo](https://analizajech.github.io/Teleprompter-Studio/) en **Chrome, Edge o Safari** con conexión https.
 2. Pega tu guion, o créalo y edítalo desde el botón **Mis guiones** (arriba a la derecha). Luego elige ubicación de la cámara, formato y cuenta regresiva.
 3. Toca **Abrir estudio** y permite cámara y micrófono.
 4. Ajusta tamaño de letra, velocidad y tamaño de la cámara en el botón de ajustes.
@@ -120,7 +123,7 @@ Cuando el navegador graba en un formato poco compatible (WebM, o MP4 con códecs
 1. Haz un fork de este repositorio.
 2. Ve a **Settings > Pages**.
 3. En **Source** elige la rama `master` y la carpeta `/ (root)`.
-4. En un par de minutos estará en `https://TU-USUARIO.github.io/teleprompter/`.
+4. En un par de minutos estará en `https://TU-USUARIO.github.io/Teleprompter-Studio/`.
 
 ## Tecnologías
 
@@ -128,9 +131,10 @@ HTML, CSS y JavaScript sin framework, con [Tailwind CSS](https://tailwindcss.com
 
 ## Autor
 
-**Jorge Cáceres**, Ingeniero de Sistemas y creador de **Analiza Jech**, desde San Vicente de Cañete, Perú.
+**Analiza Jech**, proyecto de Ingeniería de Sistemas y desde San Vicente de Cañete, Perú.
 
-[GitHub](https://github.com/AnalizaJech) · [Portafolio](https://analizajech.github.io)
+<a href="https://analizajech.github.io/"><img src="https://img.shields.io/badge/Portafolio-analizajech.github.io-8b5cf6?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portafolio"></a>
+<a href="https://github.com/AnalizaJech"><img src="https://img.shields.io/badge/GitHub-AnalizaJech-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
 
 ## Licencia
 
@@ -140,6 +144,6 @@ Distribuido bajo la licencia MIT. Úsalo, modifícalo y compártelo.
 
 <div align="center">
 
-Hecho por **[Analiza Jech](https://github.com/AnalizaJech)** · Si te sirvió, deja una estrella al repositorio.
+Hecho por **[Analiza Jech](https://analizajech.github.io/)** · Si te sirvió, deja una estrella al repositorio.
 
 </div>
