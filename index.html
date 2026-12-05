@@ -91,6 +91,11 @@ input[type=range]:disabled{opacity:.35;cursor:not-allowed}
 #railFill{position:absolute;right:11px;top:0;width:4px;height:var(--p);border-radius:4px;background:#22d3ee}
 #railThumb{position:absolute;right:6px;top:var(--p);width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(34,211,238,.35),0 2px 6px rgba(0,0,0,.6);transition:transform .15s}
 #rail.drag #railThumb{transform:scale(1.35)}
+/* Con la cámara en esquina (arriba a la derecha), la barra pasa al lado izquierdo */
+#rail.lft{left:0;right:auto}
+#rail.lft::before{left:11px;right:auto}
+#rail.lft #railFill{left:11px;right:auto}
+#rail.lft #railThumb{left:6px;right:auto}
 
 #panel{position:absolute;z-index:20;left:50%;transform:translateX(-50%);top:66px;width:min(94%,460px);max-height:calc(100% - 170px);overflow-y:auto;overscroll-behavior:contain}
 #studio.land #panel{max-height:calc(100% - 76px)}
@@ -253,7 +258,7 @@ button,select,label:has(input[type=checkbox]),input[type=checkbox],input[type=ra
 .rbadge.wait i{background:#fbbf24;animation:p 1.2s infinite}
 .rbadge.err{background:rgba(239,68,68,.12);color:#fca5a5;border:1px solid rgba(239,68,68,.3)}
 .rbadge.err i{background:#ef4444}
-.rsec{background:none;padding:0;gap:10px}
+.rsec{background:none!important;border:0!important;box-shadow:none!important;padding:0;gap:10px}
 .rsec .stp{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
 .rsec .stp span{font-size:13px}
 .rhd .rbadge{padding:6px 12px;font-size:12px}
@@ -477,7 +482,7 @@ button,select,label:has(input[type=checkbox]),input[type=checkbox],input[type=ra
       <button id="rcRec" class="rc red"><span id="rcRecI"><i data-lucide="circle"></i></span><span id="rcRecT">Grabar</span></button>
       <button id="rcRestart" class="rc"><i data-lucide="rotate-ccw"></i><span>Reiniciar texto</span></button>
     </div>
-    <div class="rsec glass">
+    <div class="rsec">
       <div class="stp"><span class="flex items-center gap-2"><i data-lucide="gauge"></i>Velocidad (sin voz)</span><div class="flex items-center gap-2"><button data-a="speed" data-d="-5" aria-label="Menos"><i data-lucide="minus"></i></button><b id="rcSpeed">0</b><button data-a="speed" data-d="5" aria-label="Más"><i data-lucide="plus"></i></button></div></div>
       <div class="stp"><span class="flex items-center gap-2"><i data-lucide="type"></i>Tamaño de letra</span><div class="flex items-center gap-2"><button data-a="size" data-d="-1" aria-label="Menos"><i data-lucide="minus"></i></button><b id="rcSize">0</b><button data-a="size" data-d="1" aria-label="Más"><i data-lucide="plus"></i></button></div></div>
       <div class="stp"><span class="flex items-center gap-2"><i data-lucide="camera"></i>Tamaño de cámara</span><div class="flex items-center gap-2"><button data-a="cam" data-d="-10" aria-label="Menos"><i data-lucide="minus"></i></button><b id="rcCam">0%</b><button data-a="cam" data-d="10" aria-label="Más"><i data-lucide="plus"></i></button></div></div>
@@ -872,6 +877,7 @@ function layout(){
     const c=Math.min(w*.6,w*.34*cs), L=layoutMode==='left'; f=fit(L?0:w-c,0,c,h); t=[L?c+g:0,0,w-c-g,h];
   }
   place($('frame'),...f); place($('reader'),...t);
+  $('rail').classList.toggle('lft',layoutMode==='corner');
   $('frame').style.zIndex=z; $('frame').style.opacity=layoutMode==='none'?0:1;
   const sizable=layoutMode!=='full' && layoutMode!=='none';
   $('camsz').disabled=!sizable; $('camRow').classList.toggle('rowoff',!sizable);
