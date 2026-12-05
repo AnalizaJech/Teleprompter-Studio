@@ -230,8 +230,8 @@ button,select,label:has(input[type=checkbox]),input[type=checkbox],input[type=ra
 .rc svg{width:26px;height:26px}
 .rc.big{background:#22d3ee;color:#06121a;font-size:15px;min-height:96px}
 .rc.big svg,.rc.big #rcPlayI svg{width:32px;height:32px}
-.rc.red{background:rgba(239,68,68,.18);color:#fca5a5}
-.rc.red svg{fill:#ef4444;color:#ef4444}
+.rc.red{background:#ef4444;color:#fff;box-shadow:0 8px 24px rgba(239,68,68,.35)}
+.rc.red svg{fill:#fff;color:#fff;width:22px;height:22px}
 .rsec{border-radius:22px;padding:6px 12px;display:flex;flex-direction:column}
 .stp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px;font:600 14px Inter,sans-serif;border-bottom:1px solid rgba(255,255,255,.06)}
 .stp:last-child{border-bottom:0}
@@ -243,7 +243,7 @@ button,select,label:has(input[type=checkbox]),input[type=checkbox],input[type=ra
 .rnote{display:flex;align-items:center;gap:8px;justify-content:center;font-size:12px;color:#fcd34d;text-align:center}
 .rnote svg{width:15px;height:15px;flex:none}
 /* Estado del control remoto */
-.rbadge{display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border-radius:999px;font:700 13px Inter,sans-serif}
+.rbadge{display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border-radius:999px;font:700 13px Inter,sans-serif;white-space:nowrap}
 .rbadge i{position:relative;width:9px;height:9px;border-radius:50%;flex:none}
 .rbadge.ok{background:rgba(52,211,153,.14);color:#6ee7b7;border:1px solid rgba(52,211,153,.35)}
 .rbadge.ok i{background:#34d399}
@@ -253,6 +253,14 @@ button,select,label:has(input[type=checkbox]),input[type=checkbox],input[type=ra
 .rbadge.wait i{background:#fbbf24;animation:p 1.2s infinite}
 .rbadge.err{background:rgba(239,68,68,.12);color:#fca5a5;border:1px solid rgba(239,68,68,.3)}
 .rbadge.err i{background:#ef4444}
+.rsec{background:none;padding:0;gap:10px}
+.rsec .stp{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.rsec .stp span{font-size:13px}
+.rhd .rbadge{padding:6px 12px;font-size:12px}
+.rhd{flex-wrap:wrap;row-gap:12px}
+.rhd h1{white-space:nowrap}
+.rstat{width:100%;display:flex;justify-content:flex-start}
+.rstat .rbadge{font-size:13px}
 </style>
 </head>
 <body class="text-slate-100 min-h-screen">
@@ -442,7 +450,8 @@ button,select,label:has(input[type=checkbox]),input[type=checkbox],input[type=ra
 <section id="remote" class="hidden">
   <header class="rhd">
     <div class="flex items-center gap-3 min-w-0"><div class="rlogo"><i data-lucide="clapperboard"></i></div><div class="min-w-0"><h1 class="font-extrabold text-lg leading-tight">Control remoto</h1><p class="text-xs text-slate-400 truncate">Teleprompter Studio</p></div></div>
-    <div class="flex items-center gap-2"><div class="segs langs" role="group" aria-label="Idioma / Language"></div><span id="rcStatus" class="chip warn">Conectando</span></div>
+    <div class="segs langs" role="group" aria-label="Idioma / Language"></div>
+    <div class="rstat"><span id="rcStatus"></span></div>
   </header>
   <main class="rmain">
     <div class="rcard glass">
@@ -1526,7 +1535,7 @@ function initRemote(hostId){
   $('editor').classList.add('hidden'); $('remote').classList.remove('hidden');
   document.title=tr('Control remoto | Teleprompter Studio');
   let peer=null, conn=null, tries=0, timer=0, seeking=false;
-  const st=(t,c)=>{ $('rcStatus').textContent=t; $('rcStatus').className='chip '+c; };
+  const st=(t,c)=>{ $('rcStatus').innerHTML=`<span class="rbadge ${c==='ok'?'ok':c==='err'?'err':'wait'}"><i></i>${t}</span>`; };
   const send=o=>{ try{ conn && conn.open && conn.send(o) }catch{} };
   const retry=()=>{ if(timer) return; st(tr('Reconectando'),'warn'); timer=setTimeout(()=>{ timer=0; connect(); },Math.min(5000,800*(++tries))); };
   function connect(){
