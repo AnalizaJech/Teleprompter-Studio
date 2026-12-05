@@ -208,6 +208,51 @@ button,select,label:has(input[type=checkbox]),input[type=checkbox],input[type=ra
 .field:focus{border-color:#22d3ee}
 #edText{flex:1;min-height:80px;resize:none;line-height:1.6}
 #libN{background:#06121a;color:#67e8f9;border-radius:999px;padding:3px 8px;font-size:11px}
+/* Control remoto (pantalla del celular) */
+#remote{min-height:100vh;min-height:100dvh;max-width:480px;margin:0 auto;padding:14px;display:flex;flex-direction:column;gap:12px;user-select:none;-webkit-user-select:none}
+.rhd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rlogo{width:42px;height:42px;border-radius:14px;background:#22d3ee;color:#06121a;display:flex;align-items:center;justify-content:center;flex:none}
+.rlogo svg{width:22px;height:22px}
+.rmain{display:flex;flex-direction:column;gap:12px}
+.rcard{border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:8px;text-align:center}
+.rlabel{display:flex;align-items:center;justify-content:center;gap:6px;font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#67e8f9}
+.rlabel svg{width:14px;height:14px}
+.rctx{font-weight:700;font-size:20px;line-height:1.35;min-height:4.2rem;display:flex;align-items:center;justify-content:center;color:#fff;overflow-wrap:anywhere}
+.rmeta{display:flex;justify-content:center;gap:16px;font:600 12px Inter,sans-serif;color:#94a3b8}
+.rmeta span{display:flex;align-items:center;gap:5px}
+.rmeta svg{width:13px;height:13px}
+.rseek{display:flex;align-items:center;gap:10px;padding:0 6px}
+.rseek input{flex:1}
+.rgrid3{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px}
+.rgrid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rc{border:0;cursor:pointer;color:#fff;background:rgba(255,255,255,.08);border-radius:18px;padding:16px 8px;font:700 13px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;touch-action:manipulation;transition:transform .12s,filter .2s;text-align:center}
+.rc:active{transform:scale(.95);filter:brightness(1.3)}
+.rc svg{width:26px;height:26px}
+.rc.big{background:#22d3ee;color:#06121a;font-size:15px;min-height:96px}
+.rc.big svg,.rc.big #rcPlayI svg{width:32px;height:32px}
+.rc.red{background:rgba(239,68,68,.18);color:#fca5a5}
+.rc.red svg{fill:#ef4444;color:#ef4444}
+.rsec{border-radius:22px;padding:6px 12px;display:flex;flex-direction:column}
+.stp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px;font:600 14px Inter,sans-serif;border-bottom:1px solid rgba(255,255,255,.06)}
+.stp:last-child{border-bottom:0}
+.stp svg{width:16px;height:16px;color:#67e8f9}
+.stp b{min-width:44px;text-align:center;font-variant-numeric:tabular-nums;color:#fff}
+.stp button{width:44px;height:44px;border-radius:14px;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.stp button svg{width:18px;height:18px;color:#fff}
+.stp button:active{transform:scale(.92)}
+.rnote{display:flex;align-items:center;gap:8px;justify-content:center;font-size:12px;color:#fcd34d;text-align:center}
+.rnote svg{width:15px;height:15px;flex:none}
+/* Estado del control remoto */
+.rbadge{display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border-radius:999px;font:700 13px Inter,sans-serif}
+.rbadge i{position:relative;width:9px;height:9px;border-radius:50%;flex:none}
+.rbadge.ok{background:rgba(52,211,153,.14);color:#6ee7b7;border:1px solid rgba(52,211,153,.35)}
+.rbadge.ok i{background:#34d399}
+.rbadge.ok i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #34d399;animation:ring 1.6s ease-out infinite}
+@keyframes ring{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}
+.rbadge.wait{background:rgba(251,191,36,.12);color:#fcd34d;border:1px solid rgba(251,191,36,.3)}
+.rbadge.wait i{background:#fbbf24;animation:p 1.2s infinite}
+.rbadge.err{background:rgba(239,68,68,.12);color:#fca5a5;border:1px solid rgba(239,68,68,.3)}
+.rbadge.err i{background:#ef4444}
 </style>
 </head>
 <body class="text-slate-100 min-h-screen">
@@ -351,15 +396,15 @@ button,select,label:has(input[type=checkbox]),input[type=checkbox],input[type=ra
 
   <div id="rmModal" class="hidden absolute inset-0 z-40 bg-black/75 flex items-center justify-center p-4 overflow-auto">
     <div class="glass rounded-3xl p-5 w-full max-w-sm text-center">
-      <h2 class="font-bold text-lg mb-1">Control remoto</h2>
+      <h2 class="font-bold text-lg mb-1 flex items-center justify-center gap-2"><i data-lucide="smartphone-nfc" class="w-5 h-5 text-cyan-300"></i>Control remoto</h2>
       <p class="text-sm text-slate-300 mb-3">Escanea el código con otro celular para controlar el teleprompter a distancia.</p>
       <div id="rmQr" class="bg-white rounded-2xl p-3 mx-auto w-48 h-48 flex items-center justify-center text-slate-700 text-xs"></div>
       <p id="rmLink" class="text-xs text-cyan-300 break-all mt-3 select-all"></p>
       <p id="rmStatus" class="text-sm mt-2"></p>
       <div class="flex gap-2 justify-center mt-4 flex-wrap">
         <button id="rmCopy" class="btn bg-white/10 px-4 py-3"><i data-lucide="copy" class="w-4 h-4"></i>Copiar enlace</button>
-        <button id="rmStop" class="btn bg-white/10 px-4 py-3 hidden">Desactivar</button>
-        <button id="rmClose" class="btn bg-cyan-400 text-slate-900 px-5 py-3">Listo</button>
+        <button id="rmStop" class="btn bg-red-500/20 text-red-300 px-4 py-3 hidden"><i data-lucide="power" class="w-4 h-4"></i>Desactivar</button>
+        <button id="rmClose" class="btn bg-cyan-400 text-slate-900 px-5 py-3"><i data-lucide="check" class="w-4 h-4"></i>Listo</button>
       </div>
     </div>
   </div>
@@ -394,27 +439,34 @@ button,select,label:has(input[type=checkbox]),input[type=checkbox],input[type=ra
   </div>
 </section>
 <!-- CONTROL REMOTO (pantalla del celular que controla) -->
-<section id="remote" class="hidden min-h-screen px-4 py-5 mx-auto max-w-md flex flex-col gap-3 select-none">
-  <div class="flex items-center justify-between"><h1 class="font-extrabold text-xl">Control remoto</h1><div class="flex items-center gap-2"><div class="segs langs" role="group" aria-label="Idioma / Language"></div><span id="rcStatus" class="chip warn">Conectando</span></div></div>
-  <div class="glass rounded-3xl p-4 text-center">
-    <p class="text-xs text-slate-400 mb-1">Leyendo</p>
-    <p id="rcCtx" class="text-lg font-semibold leading-snug" style="min-height:3.6rem">...</p>
-    <div class="flex justify-center gap-4 text-xs text-slate-400 mt-2"><span id="rcTime">00:00</span><span id="rcState"></span></div>
-  </div>
-  <input id="rcSeek" type="range" min="0" max="1000" value="0" aria-label="Posición del guion">
-  <div class="grid grid-cols-3 gap-3">
-    <button id="rcPrev" class="rc"><i data-lucide="skip-back"></i>Atrás</button>
-    <button id="rcPlay" class="rc big"><span id="rcPlayI"><i data-lucide="play"></i></span><span id="rcPlayT">Iniciar</span></button>
-    <button id="rcNext" class="rc"><i data-lucide="skip-forward"></i>Adelante</button>
-  </div>
-  <div class="grid grid-cols-2 gap-3">
-    <button id="rcRec" class="rc red"><i data-lucide="circle"></i><span id="rcRecT">Grabar</span></button>
-    <button id="rcRestart" class="rc"><i data-lucide="rotate-ccw"></i>Reiniciar texto</button>
-  </div>
-  <div class="stp"><span>Velocidad (sin voz)</span><div class="flex items-center gap-2"><button data-a="speed" data-d="-5">-</button><b id="rcSpeed">0</b><button data-a="speed" data-d="5">+</button></div></div>
-  <div class="stp"><span>Tamaño de letra</span><div class="flex items-center gap-2"><button data-a="size" data-d="-1">-</button><b id="rcSize">0</b><button data-a="size" data-d="1">+</button></div></div>
-  <div class="stp"><span>Tamaño de cámara</span><div class="flex items-center gap-2"><button data-a="cam" data-d="-10">-</button><b id="rcCam">0%</b><button data-a="cam" data-d="10">+</button></div></div>
-  <p id="rcNote" class="text-center text-xs text-amber-300 hidden">Abre el estudio en el equipo principal para empezar.</p>
+<section id="remote" class="hidden">
+  <header class="rhd">
+    <div class="flex items-center gap-3 min-w-0"><div class="rlogo"><i data-lucide="clapperboard"></i></div><div class="min-w-0"><h1 class="font-extrabold text-lg leading-tight">Control remoto</h1><p class="text-xs text-slate-400 truncate">Teleprompter Studio</p></div></div>
+    <div class="flex items-center gap-2"><div class="segs langs" role="group" aria-label="Idioma / Language"></div><span id="rcStatus" class="chip warn">Conectando</span></div>
+  </header>
+  <main class="rmain">
+    <div class="rcard glass">
+      <p class="rlabel"><i data-lucide="book-open-text"></i>Leyendo</p>
+      <p id="rcCtx" class="rctx">...</p>
+      <div class="rmeta"><span id="rcTime"><i data-lucide="clock"></i>00:00</span><span id="rcState"></span></div>
+    </div>
+    <div class="rseek"><i data-lucide="list-start" class="w-4 h-4 text-slate-400"></i><input id="rcSeek" type="range" min="0" max="1000" value="0" aria-label="Posición del guion"></div>
+    <div class="rgrid3">
+      <button id="rcPrev" class="rc"><i data-lucide="skip-back"></i><span>Atrás</span></button>
+      <button id="rcPlay" class="rc big"><span id="rcPlayI"><i data-lucide="play"></i></span><span id="rcPlayT">Iniciar</span></button>
+      <button id="rcNext" class="rc"><i data-lucide="skip-forward"></i><span>Adelante</span></button>
+    </div>
+    <div class="rgrid2">
+      <button id="rcRec" class="rc red"><span id="rcRecI"><i data-lucide="circle"></i></span><span id="rcRecT">Grabar</span></button>
+      <button id="rcRestart" class="rc"><i data-lucide="rotate-ccw"></i><span>Reiniciar texto</span></button>
+    </div>
+    <div class="rsec glass">
+      <div class="stp"><span class="flex items-center gap-2"><i data-lucide="gauge"></i>Velocidad (sin voz)</span><div class="flex items-center gap-2"><button data-a="speed" data-d="-5" aria-label="Menos"><i data-lucide="minus"></i></button><b id="rcSpeed">0</b><button data-a="speed" data-d="5" aria-label="Más"><i data-lucide="plus"></i></button></div></div>
+      <div class="stp"><span class="flex items-center gap-2"><i data-lucide="type"></i>Tamaño de letra</span><div class="flex items-center gap-2"><button data-a="size" data-d="-1" aria-label="Menos"><i data-lucide="minus"></i></button><b id="rcSize">0</b><button data-a="size" data-d="1" aria-label="Más"><i data-lucide="plus"></i></button></div></div>
+      <div class="stp"><span class="flex items-center gap-2"><i data-lucide="camera"></i>Tamaño de cámara</span><div class="flex items-center gap-2"><button data-a="cam" data-d="-10" aria-label="Menos"><i data-lucide="minus"></i></button><b id="rcCam">0%</b><button data-a="cam" data-d="10" aria-label="Más"><i data-lucide="plus"></i></button></div></div>
+    </div>
+    <p id="rcNote" class="rnote hidden"><i data-lucide="info"></i>Abre el estudio en el equipo principal para empezar.</p>
+  </main>
 </section>
 <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-40 glass rounded-2xl px-4 py-3 text-sm hidden max-w-[90%]"></div>
 
@@ -1390,10 +1442,10 @@ function loadScript(urls,check){
   });
 }
 const RM={peer:null,id:null,conns:new Set(),timer:0};
-const rmStatus=t=>{ $('rmStatus').textContent=t; };
+const rmStatus=(t,k='wait')=>{ $('rmStatus').innerHTML=`<span class="rbadge ${k}"><i></i>${t}</span>`; };
 function rmUpdate(){
   const n=RM.conns.size;
-  rmStatus(n ? (n===1?tr('Celular conectado'):tr('{n} celulares conectados',{n})) : tr('Esperando que escanees el código...'));
+  rmStatus(n ? (n===1?tr('Celular conectado'):tr('{n} celulares conectados',{n})) : tr('Esperando que escanees el código...'), n?'ok':'wait');
   $('rmStop').classList.toggle('hidden',!RM.peer);
 }
 function rmDraw(){
@@ -1436,7 +1488,8 @@ function remoteStop(){
   RM.conns.forEach(c=>{ try{ c.close() }catch{} }); RM.conns.clear();
   try{ RM.peer?.destroy() }catch{}
   RM.peer=null; RM.id=null; clearInterval(RM.timer); RM.timer=0;
-  $('rmQr').innerHTML=''; $('rmLink').textContent=''; rmStatus(tr('Control remoto desactivado')); $('rmStop').classList.add('hidden');
+  $('rmQr').innerHTML=''; $('rmLink').textContent=''; $('rmStop').classList.add('hidden');
+  $('rmModal').classList.add('hidden'); toast(tr('Control remoto desactivado'));
 }
 function stateObj(){
   const a=Math.max(0,wi-2), ctxT=words.slice(a,wi+7).map(o=>o.el.textContent).join(' ');
@@ -1497,6 +1550,7 @@ function initRemote(hostId){
     $('rcPlayT').textContent=d.playing||d.counting?tr('Pausar'):tr('Iniciar');
     const pl=d.playing||d.counting; if($('rcPlayI').dataset.s!==String(pl)){ $('rcPlayI').dataset.s=String(pl); setIcon($('rcPlayI'),pl?'pause':'play'); }
     $('rcRecT').textContent=d.rec?tr('Detener'):tr('Grabar');
+    setIcon($('rcRecI'),d.rec?'square':'circle');
     $('rcNote').classList.toggle('hidden',d.studio);
   }
   $('rcPlay').onclick=()=>send({a:'play'}); $('rcRec').onclick=()=>send({a:'rec'});
